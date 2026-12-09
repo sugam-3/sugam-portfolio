@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import type { FeaturedProject } from "@/data/home";
+import type { ProjectSummary } from "@/types/project";
 
 type ProjectCardProps = {
-  project: FeaturedProject;
+  project: ProjectSummary;
   index: number; // position in the list, used for the 01, 02, 03 numbering
 };
 
@@ -39,9 +39,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </p>
 
         <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
-          {project.tags.map((tag) => (
-            <li key={tag}>
-              <Badge>{tag}</Badge>
+          {project.technologies.map((technology) => (
+            <li key={technology}>
+              <Badge>{technology}</Badge>
             </li>
           ))}
         </ul>

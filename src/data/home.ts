@@ -1,20 +1,13 @@
 // ---------------------------------------------------------------------
 // HOMEPAGE CONTENT
 //
-// Everything the homepage displays comes from this file.
+// Everything the homepage displays comes from this file (and, for
+// featured projects, from src/data/projects.ts).
 // Text in [square brackets] or marked "placeholder" must be replaced
 // with your real, verified details. Do not publish invented information.
 //
 // In Phase 7 this file will be replaced by database queries.
 // ---------------------------------------------------------------------
-
-export type FeaturedProject = {
-  slug: string;
-  title: string;
-  summary: string;
-  tags: string[];
-  status: string;
-};
 
 export type SkillGroup = {
   label: string;
@@ -35,34 +28,6 @@ export const aboutPreview = {
     "Alongside web development, I'm drawn to AI and machine learning, and I'm working toward a software engineering career that can grow internationally.",
   ],
 };
-
-// PLACEHOLDER projects: replace with your real projects.
-export const featuredProjects: FeaturedProject[] = [
-  {
-    slug: "project-one",
-    title: "Featured project one",
-    summary:
-      "Placeholder project. Replace this text with a short description of what the project does and the problem it solves.",
-    tags: ["Tech A", "Tech B", "Tech C"],
-    status: "Placeholder",
-  },
-  {
-    slug: "project-two",
-    title: "Featured project two",
-    summary:
-      "Placeholder project. Replace this text with a short description of what the project does and the problem it solves.",
-    tags: ["Tech A", "Tech B"],
-    status: "Placeholder",
-  },
-  {
-    slug: "project-three",
-    title: "Featured project three",
-    summary:
-      "Placeholder project. Replace this text with a short description of what the project does and the problem it solves.",
-    tags: ["Tech A", "Tech B", "Tech C"],
-    status: "Placeholder",
-  },
-];
 
 // Grouped by honesty about experience level instead of fake percentages.
 // Edit these lists so they match what is true for you.
