@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
+  id?: string; // lets a <section aria-labelledby="..."> point at this heading
   eyebrow?: string; // small label above the title, e.g. "Selected work"
   title: string;
   description?: string;
@@ -9,6 +10,7 @@ type SectionHeadingProps = {
 };
 
 export function SectionHeading({
+  id,
   eyebrow,
   title,
   description,
@@ -22,7 +24,10 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <Tag className="text-3xl font-semibold tracking-tight sm:text-4xl">
+      <Tag
+        id={id}
+        className="text-3xl font-semibold tracking-tight sm:text-4xl"
+      >
         {title}
       </Tag>
       {description && (
