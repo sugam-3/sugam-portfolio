@@ -1,9 +1,14 @@
+import { Container } from "@/components/ui/Container";
+import { siteConfig } from "@/lib/site";
+
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-2 p-6 text-center">
-      <h1 className="text-3xl font-semibold tracking-tight">Sugam</h1>
-      <p className="text-neutral-500">Full-Stack Developer | AI/ML Enthusiast</p>
-      <p className="text-sm text-neutral-400">Portfolio under construction.</p>
-    </main>
+    <Container className="flex min-h-[60vh] flex-col items-start justify-center gap-3 py-24">
+      <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+        {siteConfig.name}
+      </h1>
+      <p className="text-lg text-muted">{siteConfig.title}</p>
+      <p className="text-sm text-muted">The homepage will be built in Phase 3.</p>
+    </Container>
   );
 }

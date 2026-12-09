@@ -1,26 +1,46 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { siteConfig } from "@/lib/site";
 
-// next/font downloads the font at build time and serves it from your own
-// server, so visitors' browsers never contact Google. This is good for
-// privacy and performance. Phase 2 will finalize our font choices.
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Fonts are downloaded at build time and served from your own server.
+// The "variable" names match the ones used in globals.css.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
-// Metadata becomes the <title> and description in the page <head>.
-// Placeholder text for now; we will improve it in the SEO phase.
 export const metadata: Metadata = {
-  title: "Sugam | Full-Stack Developer",
-  description: "Personal portfolio of Sugam (under construction).",
+  title: {
+    default: `${siteConfig.name} | Full-Stack Developer`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
 };
+
+// This small script runs BEFORE the page is painted. It reads the saved
+// theme (or the visitor's OS preference) and sets the "dark" class right
+// away. Without it, dark-mode visitors would see a white flash on load.
+const themeScript = `
+(function () {
+  try {
+    var saved = localStorage.getItem("theme");
+    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (saved === "dark" || (!saved && prefersDark)) {
+      document.documentElement.classList.add("dark");
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -28,11 +48,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    // suppressHydrationWarning: the script above changes the class on <html>
+    // before React loads, which would otherwise trigger a harmless warning.
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+        {/* Skip link: lets keyboard users jump past the navigation */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-foreground"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        {/* The one and only <main> element for the whole site */}
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
+/*
+  Dark mode is controlled by a "dark" class on the <html> element.
+  This lets the visitor's toggle button work, instead of only following
+  their operating system setting.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens: LIGHT theme (default) ---------- */
 :root {
-  --background: #ffffff;
+  color-scheme: light;
+  --background: #fafaf8;
   --foreground: #171717;
+  --muted: #737373;
+  --border: #e5e5e5;
+  --surface: #f1f1ee;
+  --accent: #315c9b;
+  --accent-foreground: #ffffff;
 }
 
+/* ---------- Design tokens: DARK theme ---------- */
+.dark {
+  color-scheme: dark;
+  --background: #151515;
+  --foreground: #ededed;
+  --muted: #a3a3a3;
+  --border: #2e2e2e;
+  --surface: #1f1f1f;
+  /* A lighter blue: the original accent is too dark to read on #151515 */
+  --accent: #7fa3d9;
+  --accent-foreground: #151515;
+}
+
+/*
+  Tell Tailwind about our tokens, so we can write classes like
+  bg-background, text-muted, border-border, text-accent.
+  "inline" means Tailwind uses the variable's value directly.
+*/
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Smooth scrolling, but only for people who have not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* A clear, consistent keyboard focus outline for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
