@@ -1,0 +1,12 @@
+// Prisma schema.
+// The database tables ("models") are designed and added in Phase 7.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  // The connection URL is NOT here. In Prisma 7 it lives in prisma.config.ts.
+}
