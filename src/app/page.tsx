@@ -1,5 +1,5 @@
+import { ContactCta } from "@/components/public/ContactCta";
 import { AboutPreview } from "@/components/public/home/AboutPreview";
-import { ContactCta } from "@/components/public/home/ContactCta";
 import { EducationOverview } from "@/components/public/home/EducationOverview";
 import { FeaturedProjects } from "@/components/public/home/FeaturedProjects";
 import { FocusAreas } from "@/components/public/home/FocusAreas";
