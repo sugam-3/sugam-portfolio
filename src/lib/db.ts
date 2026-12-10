@@ -1,19 +1,13 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/prisma/client";
+import { env } from "./env";
 
 // The shared database client for the whole app.
 // Other files do:  import { prisma } from "@/lib/db";
 
-const connectionString = process.env.DATABASE_URL;
-
-// Fail early with a clear message instead of a confusing error later.
-if (!connectionString) {
-  throw new Error("DATABASE_URL is not set. Add it to your .env file.");
-}
-
 function createPrismaClient() {
   // The adapter opens and manages connections to PostgreSQL.
-  const adapter = new PrismaPg({ connectionString });
+  const adapter = new PrismaPg({ connectionString: env.DATABASE_URL });
   return new PrismaClient({ adapter });
 }
 
