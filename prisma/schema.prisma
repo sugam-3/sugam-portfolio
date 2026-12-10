@@ -1,5 +1,5 @@
-// Prisma schema.
-// The database tables ("models") are designed and added in Phase 7.
+// Database schema for the portfolio.
+// Run "npx prisma migrate dev --name <description>" after changing this file.
 
 generator client {
   provider = "prisma-client"
@@ -8,5 +8,315 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  // The connection URL is NOT here. In Prisma 7 it lives in prisma.config.ts.
+  // The connection URL lives in prisma.config.ts (Prisma 7).
+}
+
+// =====================================================================
+// ENUMS: columns limited to a fixed list of values
+// =====================================================================
+
+enum ProjectStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum ImageKind {
+  COVER
+  SCREENSHOT
+  DIAGRAM
+}
+
+enum SkillLevel {
+  COMFORTABLE
+  LEARNING
+  EXPLORING
+}
+
+enum MilestoneStatus {
+  COMPLETED
+  CURRENT
+  PLANNED
+}
+
+enum MilestoneTrack {
+  ACADEMIC
+  CAREER
+}
+
+enum ExperienceType {
+  JOB
+  INTERNSHIP
+  FREELANCE
+  VOLUNTEER
+}
+
+enum MessageStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+// =====================================================================
+// ACCOUNT AND PROFILE
+// =====================================================================
+
+// The administrator login. There is no public registration.
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String // never the real password, only a secure hash
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// Public information about the portfolio owner (a single row).
+model Profile {
+  id              String   @id @default(cuid())
+  fullName        String
+  headline        String
+  greeting        String
+  intro           String
+  bio             String // paragraphs separated by a blank line
+  location        String?
+  contactEmail    String?
+  githubUrl       String?
+  linkedinUrl     String?
+  learningFocus   String[] @default([])
+  careerInterests String[] @default([])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Sections of the About page.
+model AboutSection {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  eyebrow   String
+  title     String
+  body      String // paragraphs separated by a blank line
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+// =====================================================================
+// PROJECTS
+// =====================================================================
+
+model ProjectCategory {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  sortOrder Int       @default(0)
+  projects  Project[]
+}
+
+model Project {
+  id                 String        @id @default(cuid())
+  slug               String        @unique // used in the URL: /projects/<slug>
+  title              String
+  summary            String
+  status             ProjectStatus @default(IN_PROGRESS)
+  featured           Boolean       @default(false) // shown on the homepage
+  published          Boolean       @default(false) // visible to the public
+  githubUrl          String?
+  liveUrl            String?
+  overview           String
+  problem            String
+  solution           String
+  architecture       String
+  objectives         String[]      @default([])
+  features           String[]      @default([])
+  implementation     String[]      @default([])
+  results            String[]      @default([])
+  futureImprovements String[]      @default([])
+  challenges         Json          @default("[]") // [{ "title": "...", "description": "..." }]
+  sortOrder          Int           @default(0)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  categoryId   String
+  category     ProjectCategory     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images       ProjectImage[]
+  technologies ProjectTechnology[]
+
+  @@index([categoryId])
+  @@index([published, featured])
+}
+
+model ProjectImage {
+  id        String    @id @default(cuid())
+  kind      ImageKind
+  src       String // path or storage key; "" means "placeholder, not uploaded yet"
+  alt       String
+  caption   String?
+  sortOrder Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, kind, sortOrder])
+}
+
+model Technology {
+  id       String              @id @default(cuid())
+  name     String              @unique
+  projects ProjectTechnology[]
+}
+
+// Join table for the many-to-many link between Project and Technology.
+model ProjectTechnology {
+  sortOrder Int @default(0)
+
+  projectId    String
+  technologyId String
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Restrict)
+
+  @@id([projectId, technologyId])
+  @@index([technologyId])
+}
+
+// =====================================================================
+// SKILLS
+// =====================================================================
+
+model SkillCategory {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  title       String
+  description String
+  sortOrder   Int     @default(0)
+  skills      Skill[]
+}
+
+model Skill {
+  id        String     @id @default(cuid())
+  name      String
+  level     SkillLevel
+  featured  Boolean    @default(false) // shown in the homepage expertise section
+  sortOrder Int        @default(0)
+
+  categoryId String
+  category   SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@unique([categoryId, name])
+  @@index([level])
+}
+
+// =====================================================================
+// EDUCATION, EXPERIENCE, AND ACHIEVEMENTS
+// =====================================================================
+
+model Education {
+  id          String   @id @default(cuid())
+  degree      String
+  institution String
+  university  String
+  periodLabel String // e.g. "2022 to 2026"
+  status      String // e.g. "Eighth semester (final year)"
+  coursework  String[] @default([])
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Experience {
+  id           String         @id @default(cuid())
+  type         ExperienceType
+  role         String
+  organization String
+  location     String?
+  startDate    DateTime
+  endDate      DateTime? // null means "current"
+  description  String
+  highlights   String[]       @default([])
+  sortOrder    Int            @default(0)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model Certification {
+  id            String   @id @default(cuid())
+  name          String
+  issuer        String
+  issuedOn      DateTime
+  credentialUrl String?
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Achievement {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  achievedOn  DateTime?
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// Entries of the Journey timeline (and the academic timeline on /education).
+model CareerMilestone {
+  id          String          @id @default(cuid())
+  periodLabel String // e.g. "2024" or "Now" or "Future"
+  title       String
+  subtitle    String?
+  description String?
+  status      MilestoneStatus
+  track       MilestoneTrack
+  sortOrder   Int             @default(0)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([track, sortOrder])
+}
+
+// =====================================================================
+// CONTACT, RESUME, BLOG
+// =====================================================================
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  status    MessageStatus @default(NEW)
+  createdAt DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
+
+model ResumeVersion {
+  id          String   @id @default(cuid())
+  label       String
+  fileName    String
+  storagePath String // where the file is stored on the server
+  sizeBytes   Int
+  isActive    Boolean  @default(false) // the version offered for download
+  uploadedAt  DateTime @default(now())
+
+  @@index([isActive])
+}
+
+// Planned for the optional blog (/blog). Empty until then.
+model BlogPost {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  excerpt     String
+  content     String
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([published, publishedAt])
 }
