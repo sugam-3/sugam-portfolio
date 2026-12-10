@@ -7,7 +7,8 @@ import {
 } from "@/components/public/Timeline";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
-import { journeyHeader, journeyTimeline } from "@/data/journey";
+import { journeyHeader } from "@/data/journey";
+import { getMilestones } from "@/server/milestones";
 import type { TimelineStatus } from "@/types/content";
 
 export const metadata: Metadata = {
@@ -18,7 +19,9 @@ export const metadata: Metadata = {
 
 const statuses: TimelineStatus[] = ["completed", "current", "planned"];
 
-export default function JourneyPage() {
+export default async function JourneyPage() {
+  const milestones = await getMilestones();
+
   return (
     <>
       <PageHeader
@@ -44,7 +47,7 @@ export default function JourneyPage() {
           Career timeline
         </h2>
         <div className="max-w-3xl">
-          <Timeline items={journeyTimeline} />
+          <Timeline items={milestones} />
         </div>
       </Section>
 

@@ -3,9 +3,11 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { skillGroups } from "@/data/home";
+import { getFeaturedSkillGroups } from "@/server/skills";
 
-export function TechnicalExpertise() {
+export async function TechnicalExpertise() {
+  const skillGroups = await getFeaturedSkillGroups();
+
   return (
     <Section aria-labelledby="expertise-title">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">

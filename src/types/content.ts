@@ -1,6 +1,4 @@
 // Shared shapes of content used across pages and components.
-// In Phase 7, these will be replaced or complemented by types generated
-// from the Prisma database schema.
 
 export type TimelineStatus = "completed" | "current" | "planned";
 
@@ -43,4 +41,33 @@ export type Certification = {
   name: string;
   issuer: string;
   year: string;
+};
+
+// ---- Added in Phase 7 ----
+
+export type EducationRecord = {
+  degree: string;
+  institution: string;
+  university: string;
+  period: string;
+  status: string;
+  coursework: string[];
+};
+
+export type ProfileData = {
+  fullName: string;
+  headline: string;
+  greeting: string;
+  intro: string;
+  bio: string[]; // one entry per paragraph
+  location?: string;
+  learningFocus: string[];
+  careerInterests: string[];
+};
+
+// A group of featured skills shown on the homepage.
+export type SkillGroup = {
+  label: string;
+  description: string;
+  items: string[];
 };

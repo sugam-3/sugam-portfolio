@@ -4,11 +4,11 @@ import { Badge } from "@/components/ui/Badge";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SplitSection } from "@/components/ui/SplitSection";
 import {
-  skillCategories,
   skillLevelDescriptions,
   skillLevels,
   skillsHeader,
 } from "@/data/skills";
+import { getSkillCategories } from "@/server/skills";
 import type { SkillLevel } from "@/types/content";
 
 export const metadata: Metadata = {
@@ -29,7 +29,9 @@ function LevelBadge({ level }: { level: SkillLevel }) {
   return <Badge className={levelStyles[level]}>{level}</Badge>;
 }
 
-export default function SkillsPage() {
+export default async function SkillsPage() {
+  const skillCategories = await getSkillCategories();
+
   return (
     <>
       <PageHeader

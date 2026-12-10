@@ -2,17 +2,24 @@ import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { educationOverview } from "@/data/home";
+import { getEducation } from "@/server/education";
 
-const rows = [
-  { label: "Degree", value: educationOverview.degree },
-  { label: "College", value: educationOverview.institution },
-  { label: "University", value: educationOverview.university },
-  { label: "Period", value: educationOverview.period },
-  { label: "Status", value: educationOverview.status },
-];
+export async function EducationOverview() {
+  const education = await getEducation();
 
-export function EducationOverview() {
+  // No education record yet: show nothing rather than an empty section.
+  if (!education) {
+    return null;
+  }
+
+  const rows = [
+    { label: "Degree", value: education.degree },
+    { label: "College", value: education.institution },
+    { label: "University", value: education.university },
+    { label: "Period", value: education.period },
+    { label: "Status", value: education.status },
+  ];
+
   return (
     <Section aria-labelledby="education-title">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">

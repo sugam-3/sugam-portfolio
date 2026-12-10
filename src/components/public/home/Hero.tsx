@@ -1,23 +1,25 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { heroContent } from "@/data/home";
-import { siteConfig } from "@/lib/site";
+import { getProfile } from "@/server/profile";
 
-export function Hero() {
+// Now an async Server Component: it loads the profile from the database.
+export async function Hero() {
+  const profile = await getProfile();
+
   return (
     <section className="py-20 sm:py-28 lg:py-36">
       <Container>
         <p className="font-mono text-xs uppercase tracking-widest text-accent sm:text-sm">
-          {siteConfig.title}
+          {profile.headline}
         </p>
 
         {/* The page's one and only h1 */}
         <h1 className="mt-6 max-w-4xl text-balance text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-          {heroContent.greeting}
+          {profile.greeting}
         </h1>
 
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
-          {heroContent.intro}
+          {profile.intro}
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3">

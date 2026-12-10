@@ -2,9 +2,11 @@ import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { aboutPreview } from "@/data/home";
+import { getProfile } from "@/server/profile";
 
-export function AboutPreview() {
+export async function AboutPreview() {
+  const profile = await getProfile();
+
   return (
     <Section aria-labelledby="about-title">
       {/* One column on phones; two columns from the "lg" breakpoint up */}
@@ -16,7 +18,7 @@ export function AboutPreview() {
         />
 
         <div className="space-y-5 text-lg leading-relaxed">
-          {aboutPreview.paragraphs.map((paragraph) => (
+          {profile.bio.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
           <div className="pt-2">

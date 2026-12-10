@@ -1,6 +1,6 @@
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { careerInterests, learningFocus } from "@/data/home";
+import { getProfile } from "@/server/profile";
 
 type FocusListProps = {
   title: string;
@@ -23,7 +23,9 @@ function FocusList({ title, items }: FocusListProps) {
   );
 }
 
-export function FocusAreas() {
+export async function FocusAreas() {
+  const profile = await getProfile();
+
   return (
     <Section aria-labelledby="focus-title">
       <SectionHeading
@@ -32,8 +34,8 @@ export function FocusAreas() {
         title="Learning focus and career interests"
       />
       <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
-        <FocusList title="Currently learning" items={learningFocus} />
-        <FocusList title="Career interests" items={careerInterests} />
+        <FocusList title="Currently learning" items={profile.learningFocus} />
+        <FocusList title="Career interests" items={profile.careerInterests} />
       </div>
     </Section>
   );

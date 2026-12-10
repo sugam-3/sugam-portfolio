@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import { ContactCta } from "@/components/public/ContactCta";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SplitSection } from "@/components/ui/SplitSection";
-import { aboutHeader, aboutSections } from "@/data/about";
+import { aboutHeader } from "@/data/about";
+import { getAboutSections } from "@/server/profile";
 
-// Next.js reads this export and puts it in the page <head>.
-// The title becomes "About | Sugam" thanks to the template in layout.tsx.
 export const metadata: Metadata = {
   title: "About",
   description:
     "Background, programming journey, technical interests, and professional goals of Sugam.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const sections = await getAboutSections();
+
   return (
     <>
       <PageHeader
@@ -21,7 +22,7 @@ export default function AboutPage() {
         description={aboutHeader.description}
       />
 
-      {aboutSections.map((section) => (
+      {sections.map((section) => (
         <SplitSection
           key={section.id}
           id={section.id}
