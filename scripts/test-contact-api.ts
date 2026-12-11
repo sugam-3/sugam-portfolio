@@ -76,7 +76,7 @@ async function main() {
     email,
     subject: "Test subject",
     message: "This is a test message from the API test script.",
-    website: "",
+    hpField: "",
   };
 
   console.log(`Contact API tests against ${endpoint}\n`);
@@ -102,7 +102,7 @@ async function main() {
     const honeypot = await post({
       ...validMessage,
       email: honeypotEmail,
-      website: "http://spam.example",
+      hpField: "http://spam.example",
     });
     check("honeypot submission looks successful (201)", honeypot.status === 201);
     check(

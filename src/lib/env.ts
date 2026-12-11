@@ -3,17 +3,68 @@ import { z } from "zod";
 // Every environment variable the app needs, described in ONE place.
 // If something is missing or wrong, the app fails immediately with a clear
 // message, instead of crashing mysteriously later.
-//
-// Add new variables here as the project grows (email settings in Phase 9,
-// the auth secret in Phase 10, and so on).
 
-const envSchema = z.object({
-  DATABASE_URL: z.string().min(1, { error: "DATABASE_URL is required" }),
+// In a .env file, "SMTP_HOST=" gives an empty text. We treat that as "not set".
+const blankToUndefined = (value: string | undefined) =>
+  value === "" ? undefined : value;
 
-  // Optional. How many contact messages one visitor may send per hour.
-  // Environment variables are always text, so "coerce" turns "5" into 5.
-  CONTACT_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(5),
-});
+const envSchema = z
+  .object({
+    DATABASE_URL: z.string().min(1, { error: "DATABASE_URL is required" }),
+
+    // Optional. How many contact messages one visitor may send per hour.
+    // Environment variables are always text, so "coerce" turns "5" into 5.
+    CONTACT_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(5),
+
+    // Optional email settings. Set ALL of them, or none (no email is sent).
+    SMTP_HOST: z.string().optional().transform(blankToUndefined),
+
+    // The port arrives as text. Step by step: check it is only digits,
+    // convert it to a number, then check the allowed range.
+    SMTP_PORT: z
+      .string()
+      .optional()
+      .transform(blankToUndefined)
+      .pipe(
+        z
+          .string()
+          .regex(/^\d+$/, { error: "SMTP_PORT must be a number, for example 465" })
+          .transform(Number)
+          .pipe(z.number().int().min(1).max(65535))
+          .optional(),
+      ),
+
+    SMTP_USER: z.string().optional().transform(blankToUndefined),
+    SMTP_PASSWORD: z.string().optional().transform(blankToUndefined),
+    EMAIL_FROM: z.string().optional().transform(blankToUndefined),
+    CONTACT_NOTIFY_TO: z
+      .string()
+      .optional()
+      .transform(blankToUndefined)
+      .pipe(
+        z
+          .email({ error: "CONTACT_NOTIFY_TO must be a valid email address" })
+          .optional(),
+      ),
+  })
+  .refine(
+    (values) => {
+      const emailSettings = [
+        values.SMTP_HOST,
+        values.SMTP_USER,
+        values.SMTP_PASSWORD,
+        values.EMAIL_FROM,
+        values.CONTACT_NOTIFY_TO,
+      ];
+      const provided = emailSettings.filter((value) => value !== undefined);
+      return provided.length === 0 || provided.length === emailSettings.length;
+    },
+    {
+      error:
+        "Email settings are incomplete. Set all of SMTP_HOST, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM and CONTACT_NOTIFY_TO, or none of them.",
+      path: ["SMTP_HOST"],
+    },
+  );
 
 const parsed = envSchema.safeParse(process.env);
 
@@ -23,5 +74,5 @@ if (!parsed.success) {
   );
 }
 
-// Typed access: env.DATABASE_URL is a string, env.CONTACT_RATE_LIMIT_MAX a number.
+// Typed access: env.DATABASE_URL is a string, env.SMTP_PORT a number or undefined.
 export const env = parsed.data;

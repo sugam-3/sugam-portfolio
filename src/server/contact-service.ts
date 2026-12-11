@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { env } from "@/lib/env";
 import { checkRateLimit } from "@/lib/rate-limit";
 import type { ServiceResult } from "@/lib/service-result";
+import { sendContactNotification } from "@/server/email";
 import { contactMessageSchema } from "@/validation/contact";
 
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
@@ -52,7 +53,11 @@ export async function submitContactMessage(
 
   // 3. Honeypot: a filled hidden field means a bot. Pretend it worked,
   //    store nothing, and give the bot no clue.
-  if (data.website !== "") {
+  //    We LOG it, so a wrongly discarded message is never a mystery.
+  if (data.hpField.trim() !== "") {
+    console.warn(
+      "Contact submission ignored: the hidden honeypot field was filled in.",
+    );
     return { ok: true, data: { stored: false } };
   }
 
@@ -70,10 +75,13 @@ export async function submitContactMessage(
     });
 
     if (duplicate) {
+      console.info(
+        "Contact submission ignored: identical message received in the last 10 minutes.",
+      );
       return { ok: true, data: { stored: false } };
     }
 
-    // 5. Save it.
+    // 5. Save it. The database is the source of truth.
     await prisma.contactMessage.create({
       data: {
         name: data.name,
@@ -82,10 +90,6 @@ export async function submitContactMessage(
         message: data.message,
       },
     });
-
-    // Phase 9 will send the notification email here.
-
-    return { ok: true, data: { stored: true } };
   } catch (error) {
     // Log the real error on the server for you to read,
     // but give the visitor only a generic message.
@@ -96,4 +100,21 @@ export async function submitContactMessage(
       message: "Something went wrong. Please try again later.",
     };
   }
+
+  // 6. Notify by email. This is separate on purpose: the message is already
+  //    safely stored, so an email problem must NOT make the visitor's
+  //    submission look like a failure.
+  try {
+    const result = await sendContactNotification({
+      name: data.name,
+      email: data.email,
+      subject: data.subject,
+      message: data.message,
+    });
+    console.info(`Contact notification email: ${result}`);
+  } catch (error) {
+    console.error("Contact notification email failed:", error);
+  }
+
+  return { ok: true, data: { stored: true } };
 }

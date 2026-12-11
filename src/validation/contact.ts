@@ -15,11 +15,21 @@ function stripControlCharacters(value: string): string {
   return result;
 }
 
+// For one-line fields (name, subject): turn any line breaks or runs of
+// spaces into a single space. This also blocks email "header injection".
+function toSingleLine(value: string): string {
+  return stripControlCharacters(value).replace(/\s+/g, " ");
+}
+
+type TextOptions = {
+  multiline?: boolean;
+};
+
 // A text field: cleaned, trimmed, and length-checked.
-function cleanText(min: number, max: number) {
+function cleanText(min: number, max: number, options: TextOptions = {}) {
   return z
     .string({ error: "This field is required." })
-    .transform(stripControlCharacters)
+    .transform(options.multiline ? stripControlCharacters : toSingleLine)
     .pipe(
       z
         .string()
@@ -40,11 +50,14 @@ export const contactMessageSchema = z.object({
     .pipe(z.email({ error: "Enter a valid email address." })),
 
   subject: cleanText(3, 150),
-  message: cleanText(10, 5000),
+  message: cleanText(10, 5000, { multiline: true }),
 
-  // HONEYPOT: hidden from real visitors in the form (Phase 9).
-  // Bots that fill in every field will fill this one too.
-  website: z.string().max(500).default(""),
+  // HONEYPOT: hidden from real visitors in the form. Bots that fill in
+  // every field will fill this one too.
+  // The name is deliberately meaningless: names like "website", "company",
+  // or "address" get filled in by browser autofill, which wrongly marked
+  // real visitors as bots.
+  hpField: z.string().max(500).default(""),
 });
 
 // The shape of valid, cleaned data (after parsing).
