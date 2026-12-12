@@ -3,11 +3,24 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 
 // An end-to-end test of POST /api/contact.
-// The dev server must be running (npm run dev).
+// The server must be running (npm run dev, or npm start).
 
 const baseUrl = process.env.TEST_BASE_URL ?? "http://localhost:3000";
 const endpoint = `${baseUrl}/api/contact`;
 const rateLimitMax = Number(process.env.CONTACT_RATE_LIMIT_MAX ?? 5);
+
+// Identifies this run. Every visitor label below contains it, so labels
+// from different runs can never collide, even though the server remembers
+// rate-limit counts for a whole hour.
+const runId = Date.now();
+let visitorCounter = 0;
+
+// A fresh fake visitor for every call. The server only needs some text
+// in the X-Forwarded-For header to tell visitors apart.
+function newVisitor(label = "visitor"): string {
+  visitorCounter += 1;
+  return `test-${runId}-${visitorCounter}-${label}`;
+}
 
 let passed = 0;
 let failed = 0;
@@ -22,15 +35,8 @@ function check(name: string, condition: boolean, detail = "") {
   }
 }
 
-// Each test pretends to be a different visitor, so the rate limit of one
-// test cannot affect another. (192.0.2.x, 198.51.100.x and 203.0.113.x
-// are address ranges reserved for documentation and examples.)
-function randomIp(): string {
-  return `198.51.100.${Math.floor(Math.random() * 250) + 1}`;
-}
-
 type PostOptions = {
-  ip?: string;
+  visitor?: string;
   contentType?: string;
   raw?: string;
 };
@@ -40,7 +46,7 @@ async function post(payload: unknown, options: PostOptions = {}) {
     method: "POST",
     headers: {
       "Content-Type": options.contentType ?? "application/json",
-      "X-Forwarded-For": options.ip ?? randomIp(),
+      "X-Forwarded-For": options.visitor ?? newVisitor(),
     },
     body: options.raw ?? JSON.stringify(payload),
   });
@@ -67,7 +73,6 @@ async function main() {
     adapter: new PrismaPg({ connectionString }),
   });
 
-  const runId = Date.now();
   const email = `api-test-${runId}@example.com`;
   const honeypotEmail = `api-test-honeypot-${runId}@example.com`;
 
@@ -139,13 +144,13 @@ async function main() {
     const malformed = await post(null, { raw: "{not valid json" });
     check("malformed JSON is rejected (400)", malformed.status === 400);
 
-    // 7. Rate limiting: same visitor, one request more than the limit.
+    // 7. Rate limiting: one visitor, one request more than the limit.
     //    An empty payload is rejected by validation, so nothing is stored.
-    const limitedIp = randomIp();
+    const limitedVisitor = newVisitor("limited");
     const statuses: number[] = [];
     let lastHeaders: Headers | undefined;
     for (let attempt = 0; attempt <= rateLimitMax; attempt += 1) {
-      const response = await post({}, { ip: limitedIp });
+      const response = await post({}, { visitor: limitedVisitor });
       statuses.push(response.status);
       lastHeaders = response.headers;
     }
@@ -165,7 +170,7 @@ async function main() {
     );
   } catch (error) {
     failed += 1;
-    console.error("\nCould not complete the tests. Is the dev server running?");
+    console.error("\nCould not complete the tests. Is the server running?");
     console.error(error);
   } finally {
     // Remove everything this script created.

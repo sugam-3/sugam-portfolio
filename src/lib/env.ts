@@ -12,6 +12,24 @@ const envSchema = z
   .object({
     DATABASE_URL: z.string().min(1, { error: "DATABASE_URL is required" }),
 
+    // The public address of the website, used in links, the sitemap, and
+    // social previews. Set it to your real domain when you deploy.
+    // Example: https://sugam.example.com
+    SITE_URL: z
+      .string()
+      .optional()
+      .transform(blankToUndefined)
+      .pipe(
+        z
+          .url({
+            protocol: /^https?$/,
+            error:
+              "SITE_URL must be a full web address, for example https://example.com",
+          })
+          .optional(),
+      )
+      .transform((value) => (value ?? "http://localhost:3000").replace(/\/+$/, "")),
+
     // Optional. How many contact messages one visitor may send per hour.
     // Environment variables are always text, so "coerce" turns "5" into 5.
     CONTACT_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(5),

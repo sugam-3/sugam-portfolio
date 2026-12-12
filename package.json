@@ -16,6 +16,11 @@
     "test:api": "tsx scripts/test-contact-api.ts",
     "email:test": "tsx scripts/test-email.ts"
   },
+  "overrides": {
+  "@prisma/config": {
+    "effect": "^3.22.1"
+   }
+  },
   "dependencies": {
     "@hookform/resolvers": "^7.0.13",
     "@prisma/adapter-pg": "^7.10.1",

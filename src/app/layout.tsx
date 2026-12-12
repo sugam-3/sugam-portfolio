@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { env } from "@/lib/env";
 import { siteConfig } from "@/lib/site";
 
 // Fonts are downloaded at build time and served from your own server.
@@ -19,12 +20,37 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const defaultTitle = `${siteConfig.name} | Full-Stack Developer`;
+
 export const metadata: Metadata = {
+  // The base for every relative address in the metadata below, such as
+  // the share image. Without it, social networks get broken image links.
+  metadataBase: new URL(env.SITE_URL),
   title: {
-    default: `${siteConfig.name} | Full-Stack Developer`,
+    default: defaultTitle,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name }],
+
+  // How the site looks when shared on LinkedIn, WhatsApp, Facebook, and so on.
+  // The picture comes from src/app/opengraph-image.tsx automatically.
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: defaultTitle,
+    description: siteConfig.description,
+    url: "/",
+    locale: "en_US",
+  },
+
+  // How it looks when shared on X (Twitter).
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: siteConfig.description,
+  },
 };
 
 // This small script runs BEFORE the page is painted. It reads the saved
