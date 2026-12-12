@@ -14,12 +14,15 @@
     "db:studio": "prisma studio",
     "db:reset": "prisma migrate reset --force && npm run db:seed",
     "test:api": "tsx scripts/test-contact-api.ts",
-    "email:test": "tsx scripts/test-email.ts"
+    "email:test": "tsx scripts/test-email.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "overrides": {
-  "@prisma/config": {
-    "effect": "^3.22.1"
-   }
+    "@prisma/config": {
+      "effect": "^3.22.1"
+    }
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.13",
@@ -39,16 +42,18 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }
