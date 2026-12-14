@@ -37,7 +37,9 @@ export function ProjectMedia({
           className="object-cover"
         />
       ) : (
-        <div className="flex h-full items-center justify-center p-4 text-center font-mono text-xs text-muted">
+        // text-foreground (not text-muted): the muted grey on this slightly
+        // darker background is too faint to meet the 4.5:1 contrast rule.
+        <div className="flex h-full items-center justify-center p-4 text-center font-mono text-xs text-foreground">
           {placeholderLabel}
         </div>
       )}
