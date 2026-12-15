@@ -1,8 +1,11 @@
 import type { SkillCategory, SkillLevel } from "@/types/content";
 
-// Skills use honest level labels instead of percentage bars.
-// Edit these lists so every entry and level is true for you.
-// Add tools you really use (for example other languages or ML libraries).
+// ---------------------------------------------------------------------
+// SKILLS
+//
+// Honest level labels instead of percentage bars. Edit these lists so
+// every entry and level is true for you, and add tools you really use.
+// ---------------------------------------------------------------------
 
 export const skillsHeader = {
   eyebrow: "Skills",
@@ -26,7 +29,10 @@ export const skillCategories: SkillCategory[] = [
     description: "The languages I write code in.",
     skills: [
       { name: "JavaScript", level: "Comfortable" },
-      { name: "TypeScript", level: "Learning" },
+      { name: "Python", level: "Comfortable" },
+      { name: "TypeScript", level: "Comfortable" },
+      { name: "C", level: "Comfortable" },
+      { name: "C++", level: "Comfortable" },
     ],
   },
   {
@@ -36,9 +42,9 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "HTML", level: "Comfortable" },
       { name: "CSS", level: "Comfortable" },
-      { name: "React", level: "Learning" },
-      { name: "Next.js", level: "Learning" },
-      { name: "Tailwind CSS", level: "Learning" },
+      { name: "React", level: "Comfortable" },
+      { name: "Next.js", level: "Comfortable" },
+      { name: "Tailwind CSS", level: "Comfortable" },
     ],
   },
   {
@@ -46,8 +52,8 @@ export const skillCategories: SkillCategory[] = [
     title: "Backend development",
     description: "Server-side logic, APIs, and security.",
     skills: [
-      { name: "Node.js", level: "Learning" },
-      { name: "Next.js Route Handlers", level: "Learning" },
+      { name: "Node.js", level: "Comfortable" },
+      { name: "Django", level: "Comfortable" },
       { name: "Server Actions", level: "Learning" },
     ],
   },
@@ -56,8 +62,9 @@ export const skillCategories: SkillCategory[] = [
     title: "Databases",
     description: "Storing and querying application data.",
     skills: [
-      { name: "PostgreSQL", level: "Learning" },
-      { name: "Prisma ORM", level: "Learning" },
+      { name: "PostgreSQL", level: "Comfortable" },
+      { name: "MySQL", level: "Comfortable" },
+      { name: "MongoDB", level: "Comfortable" },
     ],
   },
   {
@@ -75,8 +82,27 @@ export const skillCategories: SkillCategory[] = [
     description: "The tools around the code.",
     skills: [
       { name: "VS Code", level: "Comfortable" },
-      { name: "Git and GitHub", level: "Learning" },
-      { name: "npm", level: "Learning" },
+      { name: "Git and GitHub", level: "Comfortable" },
     ],
   },
+];
+
+// The skills shown in the "Technical expertise" box on the homepage.
+// Each name must match a skill above exactly.
+export const featuredSkills: string[] = [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "React",
+  "Next.js",
+  "Node.js",
+  "Django",
+  "Python",
+  "TypeScript",
+  "Tailwind CSS",
+  "PostgreSQL",
+  "MySQL",
+  "MongoDB",
+  "Machine learning",
+  "Artificial intelligence",
 ];

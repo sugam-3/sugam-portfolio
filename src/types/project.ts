@@ -31,8 +31,6 @@ export type Project = {
   objectives: string[];
   solution: string;
   features: string[];
-  architecture: string;
-  architectureDiagram?: ProjectImage;
   screenshots: ProjectImage[];
   challenges: ProjectChallenge[];
   implementation: string[];

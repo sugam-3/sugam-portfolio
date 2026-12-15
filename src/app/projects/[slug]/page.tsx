@@ -149,16 +149,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </ul>
       </SplitSection>
 
-      <SplitSection id="architecture" title="System architecture" compact>
-        <div className="space-y-6">
-          <Prose>{project.architecture}</Prose>
-          <ProjectMedia
-            image={project.architectureDiagram}
-            placeholderLabel="Architecture diagram placeholder"
-            sizes="(min-width: 1024px) 60vw, 100vw"
-          />
-        </div>
-      </SplitSection>
 
       {project.screenshots.length > 0 && (
         <SplitSection id="screenshots" title="Screenshots" compact>

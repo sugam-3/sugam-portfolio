@@ -1,7 +1,17 @@
 import type { TimelineItem } from "@/types/content";
 
-// Reorder and edit these items so they match your real timeline.
-// Text in [square brackets] is a placeholder for you to fill in.
+// ---------------------------------------------------------------------
+// YOUR JOURNEY
+//
+// Each entry has a status: "completed", "current", or "planned".
+// "track" decides where it also appears: "academic" entries are shown on
+// the Education page as well; every entry appears on the Journey page.
+// Text in [square brackets] is a placeholder. Reorder entries as you like.
+// ---------------------------------------------------------------------
+
+export type Milestone = TimelineItem & {
+  track: "academic" | "career";
+};
 
 export const journeyHeader = {
   eyebrow: "Journey",
@@ -10,43 +20,40 @@ export const journeyHeader = {
     "Where I started, what I am working on now, and where I want to go. Completed milestones, current work, and future goals are labelled so they are easy to tell apart.",
 };
 
-export const journeyTimeline: TimelineItem[] = [
+export const milestones: Milestone[] = [
   {
-    period: "[Year]",
+    period: "2025",
     title: "Learned HTML, CSS, and JavaScript",
     description: "Built the web fundamentals that everything else rests on.",
     status: "completed",
+    track: "career",
   },
   {
-    period: "[Year]",
+    period: "2022",
     title: "Started Bachelor of Computer Engineering",
-    subtitle: "[Your college name]",
+    subtitle: "Kathford College of Engineering & Management",
     status: "completed",
+    track: "academic",
   },
   {
-    period: "Now",
-    title: "Learning React and full-stack development",
+    period: "2025",
+    title: "Full-stack development",
     description:
       "Working through Next.js, TypeScript, databases, and deployment.",
-    status: "current",
+    status: "completed",
+    track: "career",
   },
   {
     period: "Now",
-    title: "Building this portfolio",
-    description:
-      "Designing and developing it phase by phase, from the interface to deployment.",
+    title: "Eighth semester (final year)",
     status: "current",
+    track: "academic",
   },
+  
   {
-    period: "[Expected year]",
+    period: "2027",
     title: "Graduate in Computer Engineering",
     status: "planned",
-  },
-  {
-    period: "Future",
-    title: "Pursue international career opportunities",
-    description:
-      "Software engineering roles, with AI/ML as a growing interest.",
-    status: "planned",
+    track: "academic",
   },
 ];

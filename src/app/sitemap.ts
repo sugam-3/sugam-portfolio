@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
-import { prisma } from "@/lib/db";
+import { getProjects } from "@/server/projects";
 
 // The pages that always exist.
 const staticPaths = [
@@ -17,10 +17,7 @@ const staticPaths = [
 // Next.js serves the result at /sitemap.xml. Search engines read it to
 // discover every page. It is rebuilt whenever you build the site.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await prisma.project.findMany({
-    where: { published: true },
-    select: { slug: true, updatedAt: true },
-  });
+  const projects = await getProjects();
 
   return [
     ...staticPaths.map((path) => ({
@@ -30,7 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...projects.map((project) => ({
       url: `${env.SITE_URL}/projects/${project.slug}`,
-      lastModified: project.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

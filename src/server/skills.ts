@@ -1,68 +1,39 @@
-import type { Prisma } from "@/generated/prisma/client";
-import { prisma } from "@/lib/db";
+import { featuredSkills, skillCategories } from "@/data/skills";
 import type { SkillCategory, SkillGroup, SkillLevel } from "@/types/content";
-
-const categoryInclude = {
-  skills: { orderBy: { sortOrder: "asc" } },
-} satisfies Prisma.SkillCategoryInclude;
-
-type CategoryRow = Prisma.SkillCategoryGetPayload<{
-  include: typeof categoryInclude;
-}>;
-type DbSkillLevel = CategoryRow["skills"][number]["level"];
-
-const levelLabels: Record<DbSkillLevel, SkillLevel> = {
-  COMFORTABLE: "Comfortable",
-  LEARNING: "Learning",
-  EXPLORING: "Exploring",
-};
 
 // For the Skills page: every category with all its skills.
 export async function getSkillCategories(): Promise<SkillCategory[]> {
-  const rows = await prisma.skillCategory.findMany({
-    include: categoryInclude,
-    orderBy: { sortOrder: "asc" },
-  });
-
-  return rows.map((row) => ({
-    id: row.slug,
-    title: row.title,
-    description: row.description,
-    skills: row.skills.map((skill) => ({
-      name: skill.name,
-      level: levelLabels[skill.level],
-    })),
-  }));
+  return skillCategories;
 }
 
-// For the homepage: only skills marked "featured", grouped by level.
+// For the homepage: only the featured skills, grouped by level.
 const groupDefinitions: {
-  level: DbSkillLevel;
+  level: SkillLevel;
   label: string;
   description: string;
 }[] = [
   {
-    level: "COMFORTABLE",
+    level: "Comfortable",
     label: "Foundations",
     description: "The core of everything I build.",
   },
   {
-    level: "LEARNING",
+    level: "Learning",
     label: "Learning now",
     description: "Currently building real projects with these.",
   },
   {
-    level: "EXPLORING",
+    level: "Exploring",
     label: "Exploring",
     description: "Where I want to go deeper.",
   },
 ];
 
 export async function getFeaturedSkillGroups(): Promise<SkillGroup[]> {
-  const skills = await prisma.skill.findMany({
-    where: { featured: true },
-    orderBy: [{ category: { sortOrder: "asc" } }, { sortOrder: "asc" }],
-  });
+  const featured = new Set(featuredSkills);
+  const skills = skillCategories
+    .flatMap((category) => category.skills)
+    .filter((skill) => featured.has(skill.name));
 
   return groupDefinitions
     .map((definition) => ({

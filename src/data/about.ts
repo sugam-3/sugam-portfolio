@@ -16,8 +16,8 @@ export const aboutSections: ContentSection[] = [
     eyebrow: "Background",
     title: "Engineering background",
     paragraphs: [
-      "I'm an eighth-semester Computer Engineering student in Nepal, studying at [Your college name].",
-      "[Add one or two sentences about what you enjoy most about your degree, and any subjects that shaped your interests.]",
+      "I'm an eighth-semester Computer Engineering student in Nepal, studying at Kathford College of Engineering & Management.",
+      "I enjoy developing full-stack web applications, working with databases, and exploring artificial intelligence and machine learning. Through academic and personal projects, I've gained hands-on experience with Python, Django, React, PostgreSQL, and deep learning technologies. I enjoy learning new technologies and turning ideas into useful applications.",
     ],
   },
   {
@@ -25,9 +25,7 @@ export const aboutSections: ContentSection[] = [
     eyebrow: "Journey",
     title: "Programming journey",
     paragraphs: [
-      "My programming journey began with HTML, CSS, and JavaScript. Since then I have built up intermediate-level programming experience.",
-      "Today I'm learning modern full-stack development with React and Next.js. This portfolio is part of that learning: I'm building it phase by phase, from design to database to deployment.",
-      "[Add a sentence about what first got you interested in programming.]",
+      "My programming journey started with curiosity about how software works and how technology can solve real-world problems. As I explored different programming languages and development tools, I became interested in building applications, working with databases, and developing solutions that combine software engineering with artificial intelligence. Over time, academic projects and hands-on practice helped me turn that curiosity into a passion for software development.",
     ],
   },
   {
@@ -35,8 +33,10 @@ export const aboutSections: ContentSection[] = [
     eyebrow: "Interests",
     title: "Full-stack development and AI/ML",
     paragraphs: [
-      "My main technical interests are full-stack web development and AI/ML.",
-      "[Explain in your own words what draws you to each, and any specific topics you want to explore.]",
+      "My main technical interests are full-stack web development and artificial intelligence and machine learning. I enjoy building applications that connect frontend interfaces, backend systems, and databases to solve practical problems.",
+
+    "I'm particularly interested in developing scalable web applications using Django, React, and PostgreSQL, as well as exploring computer vision, deep learning, and image classification. I want to continue improving my skills in these areas and work on projects that combine software development with intelligent technologies."
+  
     ],
   },
   {
@@ -44,8 +44,9 @@ export const aboutSections: ContentSection[] = [
     eyebrow: "Goals",
     title: "Professional goals",
     paragraphs: [
-      "I want to build professional-quality projects and work toward international career opportunities in software engineering.",
-      "[Add specific goals: the kinds of roles, further study, or the problems you want to work on.]",
+     "I want to build professional-quality projects, strengthen my software development skills, and work toward international career opportunities in software engineering.",
+
+    "My goal is to grow as a full-stack developer, gain practical industry experience, and contribute to developing reliable and useful software solutions. I'm also interested in exploring AI and machine learning further, particularly computer vision and deep learning, while continuously learning new technologies and improving my problem-solving abilities.",
     ],
   },
 ];

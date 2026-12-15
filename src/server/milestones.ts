@@ -1,39 +1,26 @@
-import { prisma } from "@/lib/db";
-import type { TimelineItem, TimelineStatus } from "@/types/content";
+import { milestones } from "@/data/journey";
+import type { Milestone } from "@/data/journey";
+import type { TimelineItem } from "@/types/content";
 
-async function findMilestones(track?: "ACADEMIC" | "CAREER") {
-  return prisma.careerMilestone.findMany({
-    where: track ? { track } : undefined,
-    orderBy: { sortOrder: "asc" },
-  });
-}
-
-type MilestoneRow = Awaited<ReturnType<typeof findMilestones>>[number];
-
-const statusMap: Record<MilestoneRow["status"], TimelineStatus> = {
-  COMPLETED: "completed",
-  CURRENT: "current",
-  PLANNED: "planned",
-};
-
-function toTimelineItem(row: MilestoneRow): TimelineItem {
+// Keep only what the timeline needs (not the "track" label).
+function toTimelineItem(milestone: Milestone): TimelineItem {
   return {
-    period: row.periodLabel,
-    title: row.title,
-    subtitle: row.subtitle ?? undefined,
-    description: row.description ?? undefined,
-    status: statusMap[row.status],
+    period: milestone.period,
+    title: milestone.title,
+    subtitle: milestone.subtitle,
+    description: milestone.description,
+    status: milestone.status,
   };
 }
 
 // The Journey page shows every milestone.
 export async function getMilestones(): Promise<TimelineItem[]> {
-  const rows = await findMilestones();
-  return rows.map(toTimelineItem);
+  return milestones.map(toTimelineItem);
 }
 
 // The Education page shows only the academic ones.
 export async function getAcademicMilestones(): Promise<TimelineItem[]> {
-  const rows = await findMilestones("ACADEMIC");
-  return rows.map(toTimelineItem);
+  return milestones
+    .filter((milestone) => milestone.track === "academic")
+    .map(toTimelineItem);
 }

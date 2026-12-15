@@ -43,8 +43,6 @@ export type Certification = {
   year: string;
 };
 
-// ---- Added in Phase 7 ----
-
 export type EducationRecord = {
   degree: string;
   institution: string;
@@ -54,6 +52,12 @@ export type EducationRecord = {
   coursework: string[];
 };
 
+// Your photo for the landing page. The file lives in the public folder.
+export type ProfilePhoto = {
+  src: string; // for example "/images/sugam.jpg"
+  alt: string; // describes the picture for screen readers
+};
+
 export type ProfileData = {
   fullName: string;
   headline: string;
@@ -61,6 +65,7 @@ export type ProfileData = {
   intro: string;
   bio: string[]; // one entry per paragraph
   location?: string;
+  photo?: ProfilePhoto;
   learningFocus: string[];
   careerInterests: string[];
 };

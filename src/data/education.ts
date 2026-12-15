@@ -1,12 +1,11 @@
-import type {
-  AcademicProject,
-  Certification,
-  TimelineItem,
-} from "@/types/content";
+import type { Certification, EducationRecord } from "@/types/content";
 
-// Text in [square brackets] is a placeholder for you to fill in.
-// Degree, college, and university details come from src/data/home.ts,
-// so they only need to be edited in one place for now.
+// ---------------------------------------------------------------------
+// EDUCATION
+//
+// Text in [square brackets] is a placeholder: replace it with your real
+// information. Only write facts that are true.
+// ---------------------------------------------------------------------
 
 export const educationHeader = {
   eyebrow: "Education",
@@ -15,40 +14,33 @@ export const educationHeader = {
     "My degree, my academic timeline, and the coursework and projects that shaped my skills.",
 };
 
-export const academicTimeline: TimelineItem[] = [
+export const education: EducationRecord = {
+  degree: "Bachelor of Computer Engineering",
+  institution: "Kathford College of Engineering & Management",
+  university: "Tribhuvan University (TU)",
+  period: "2022 to 2027",
+  status: "Eighth semester (final year)",
+  coursework: [
+    "Data Structures and Algorithms",
+    "Database Management Systems",
+    "Artificial Intelligence",
+    "Computer Networks"
+  ],
+};
+
+// Add real certifications here. The Certifications section on the
+// Education and Resume pages appears when there is at least one.
+//
+// Example:
+ export const certifications: Certification[] = [
   {
-    period: "[Start year]",
-    title: "Started Bachelor of Computer Engineering",
-    status: "completed",
+    name: "JavaScript Certification",
+    issuer: "freeCodeCamp.org",
+    year: "2026",
   },
   {
-    period: "Now",
-    title: "Eighth semester (final year)",
-    status: "current",
-  },
-  {
-    period: "[Expected year]",
-    title: "Expected graduation",
-    status: "planned",
+    name: "Machine Learning with Python Certification ",
+    issuer: "freeCodeCamp.org",
+    year: "2026",
   },
 ];
-
-export const coursework: string[] = [
-  "[Course name one]",
-  "[Course name two]",
-  "[Course name three]",
-  "[Course name four]",
-];
-
-export const academicProjects: AcademicProject[] = [
-  {
-    title: "[Academic project title]",
-    description:
-      "[Describe what the project was, your role, and what you learned.]",
-    technologies: ["Tech A", "Tech B"],
-  },
-];
-
-// Left empty on purpose: the page shows an "empty state" message.
-// Add real certifications here when you earn them.
-export const certifications: Certification[] = [];
