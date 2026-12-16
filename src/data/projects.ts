@@ -62,12 +62,12 @@ export const projects: Project[] = [
     {
       src: "",
       alt: "Infrastructure damage detection interface",
-      caption: "Placeholder for the AI-powered infrastructure damage detection interface."
+      caption: " AI-powered infrastructure damage detection interface."
     },
     {
       src: "",
       alt: "Infrastructure damage location map",
-      caption: "Placeholder for the map displaying reported infrastructure damage."
+      caption: " Map displaying reported infrastructure damage."
     }
   ],
 

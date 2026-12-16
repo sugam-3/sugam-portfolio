@@ -10,8 +10,6 @@ const blankToUndefined = (value: string | undefined) =>
 
 const envSchema = z
   .object({
-    DATABASE_URL: z.string().min(1, { error: "DATABASE_URL is required" }),
-
     // The public address of the website, used in links, the sitemap, and
     // social previews. Set it to your real domain when you deploy.
     // Example: https://sugam.example.com
@@ -30,11 +28,27 @@ const envSchema = z
       )
       .transform((value) => (value ?? "http://localhost:3000").replace(/\/+$/, "")),
 
+    // How contact messages are delivered:
+    //   "smtp" (default): send a real email
+    //   "log": only print the message in the server window (for testing)
+    CONTACT_DELIVERY_MODE: z
+      .string()
+      .optional()
+      .transform(blankToUndefined)
+      .pipe(
+        z
+          .enum(["smtp", "log"], {
+            error: "CONTACT_DELIVERY_MODE must be smtp or log",
+          })
+          .optional(),
+      )
+      .transform((value) => value ?? "smtp"),
+
     // Optional. How many contact messages one visitor may send per hour.
     // Environment variables are always text, so "coerce" turns "5" into 5.
     CONTACT_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(5),
 
-    // Optional email settings. Set ALL of them, or none (no email is sent).
+    // Email settings. Set ALL of them, or none (then email cannot be sent).
     SMTP_HOST: z.string().optional().transform(blankToUndefined),
 
     // The port arrives as text. Step by step: check it is only digits,
@@ -92,5 +106,5 @@ if (!parsed.success) {
   );
 }
 
-// Typed access: env.DATABASE_URL is a string, env.SMTP_PORT a number or undefined.
+// Typed access: env.SITE_URL is a string, env.SMTP_PORT a number or undefined.
 export const env = parsed.data;

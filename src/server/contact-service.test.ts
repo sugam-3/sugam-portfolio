@@ -1,5 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { prisma } from "@/lib/db";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { env } from "@/lib/env";
 import type { ServiceFailure, ServiceResult } from "@/lib/service-result";
 import { submitContactMessage } from "@/server/contact-service";
@@ -13,10 +12,6 @@ vi.mock("@/server/email", () => ({
 
 const mockedSend = vi.mocked(sendContactNotification);
 
-// Every row these tests create uses this email domain, so cleanup can
-// delete exactly those rows and nothing else.
-const testDomain = "@contact-test.example";
-
 // The rate limiter counts per visitor, so each test is a new visitor.
 let visitorCounter = 0;
 function newVisitor(): string {
@@ -24,12 +19,16 @@ function newVisitor(): string {
   return `visitor-${Date.now()}-${visitorCounter}`;
 }
 
+// Every message gets different text, so the duplicate rule cannot make
+// one test affect another.
+let messageCounter = 0;
 function validInput(overrides: Record<string, unknown> = {}) {
+  messageCounter += 1;
   return {
     name: "Test Person",
-    email: `person${testDomain}`,
+    email: "person@example.com",
     subject: "A test subject",
-    message: "This is a test message that is long enough.",
+    message: `This is test message number ${messageCounter}, and it is long enough.`,
     hpField: "",
     ...overrides,
   };
@@ -42,85 +41,66 @@ function expectFailure<T>(result: ServiceResult<T>): ServiceFailure {
   return result;
 }
 
-async function storedMessages() {
-  return prisma.contactMessage.findMany({
-    where: { email: { endsWith: testDomain } },
-  });
-}
-
-async function cleanUp() {
-  await prisma.contactMessage.deleteMany({
-    where: { email: { endsWith: testDomain } },
-  });
-}
-
-beforeEach(async () => {
+beforeEach(() => {
   vi.clearAllMocks();
   mockedSend.mockResolvedValue("sent");
-  await cleanUp();
-});
-
-afterAll(async () => {
-  await cleanUp();
-  await prisma.$disconnect();
 });
 
 describe("submitContactMessage", () => {
-  it("stores a valid message and sends the notification", async () => {
-    const result = await submitContactMessage(validInput(), { clientId: newVisitor() });
+  it("delivers a valid message by email", async () => {
+    const input = validInput();
+    const result = await submitContactMessage(input, { clientId: newVisitor() });
 
-    expect(result).toEqual({ ok: true, data: { stored: true } });
-
-    const rows = await storedMessages();
-    expect(rows).toHaveLength(1);
-    expect(rows[0].status).toBe("NEW");
-
+    expect(result).toEqual({ ok: true, data: { delivered: true } });
     expect(mockedSend).toHaveBeenCalledTimes(1);
     expect(mockedSend).toHaveBeenCalledWith({
       name: "Test Person",
-      email: `person${testDomain}`,
+      email: "person@example.com",
       subject: "A test subject",
-      message: "This is a test message that is long enough.",
+      message: input.message,
     });
   });
 
-  it("cleans the input before storing it", async () => {
+  it("cleans the input before sending it", async () => {
     await submitContactMessage(
       validInput({
-        email: `  PERSON${testDomain.toUpperCase()}  `,
+        email: "  PERSON@Example.COM  ",
         subject: "Hello\nthere   world",
       }),
       { clientId: newVisitor() },
     );
 
-    const rows = await storedMessages();
-    expect(rows).toHaveLength(1);
-    expect(rows[0].email).toBe(`person${testDomain}`);
-    expect(rows[0].subject).toBe("Hello there world");
+    const sent = mockedSend.mock.calls[0][0];
+    expect(sent.email).toBe("person@example.com");
+    expect(sent.subject).toBe("Hello there world");
   });
 
-  it("does not store the same message twice within ten minutes", async () => {
-    const first = await submitContactMessage(validInput(), { clientId: newVisitor() });
-    const second = await submitContactMessage(validInput(), { clientId: newVisitor() });
+  it("does not deliver the same message twice within ten minutes", async () => {
+    const input = validInput();
 
-    expect(first).toEqual({ ok: true, data: { stored: true } });
-    expect(second).toEqual({ ok: true, data: { stored: false } });
-    expect(await storedMessages()).toHaveLength(1);
+    const first = await submitContactMessage(input, { clientId: newVisitor() });
+    const second = await submitContactMessage(input, { clientId: newVisitor() });
+
+    expect(first).toEqual({ ok: true, data: { delivered: true } });
+    expect(second).toEqual({ ok: true, data: { delivered: false } });
     expect(mockedSend).toHaveBeenCalledTimes(1);
   });
 
   it("silently ignores a submission with the honeypot field filled in", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+
     const result = await submitContactMessage(
       validInput({ hpField: "http://spam.example" }),
       { clientId: newVisitor() },
     );
 
-    expect(result).toEqual({ ok: true, data: { stored: false } });
-    expect(await storedMessages()).toHaveLength(0);
+    expect(result).toEqual({ ok: true, data: { delivered: false } });
     expect(mockedSend).not.toHaveBeenCalled();
+
+    warn.mockRestore();
   });
 
-  it("rejects invalid input with a field-by-field explanation and stores nothing", async () => {
+  it("rejects invalid input with a field-by-field explanation", async () => {
     const failure = expectFailure(
       await submitContactMessage(validInput({ email: "not-an-email" }), {
         clientId: newVisitor(),
@@ -129,7 +109,6 @@ describe("submitContactMessage", () => {
 
     expect(failure.code).toBe("VALIDATION");
     expect(failure.fieldErrors?.email).toBeDefined();
-    expect(await storedMessages()).toHaveLength(0);
     expect(mockedSend).not.toHaveBeenCalled();
   });
 
@@ -148,19 +127,44 @@ describe("submitContactMessage", () => {
     );
     expect(blocked.code).toBe("RATE_LIMITED");
     expect(blocked.retryAfterSeconds).toBeGreaterThan(0);
-    expect(await storedMessages()).toHaveLength(0);
+    expect(mockedSend).not.toHaveBeenCalled();
   });
 
-  it("still succeeds when the notification email fails (the message is already saved)", async () => {
+  it("reports an error when the email fails, and lets the visitor try again", async () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const input = validInput();
+
     mockedSend.mockRejectedValueOnce(new Error("SMTP server is down"));
+    const failed = expectFailure(
+      await submitContactMessage(input, { clientId: newVisitor() }),
+    );
+    expect(failed.code).toBe("SERVER_ERROR");
+
+    // The same message is NOT treated as a duplicate: it never arrived.
+    const retried = await submitContactMessage(input, { clientId: newVisitor() });
+    expect(retried).toEqual({ ok: true, data: { delivered: true } });
+    expect(mockedSend).toHaveBeenCalledTimes(2);
+
+    consoleError.mockRestore();
+  });
+
+  it("reports an error when email is not configured, instead of pretending success", async () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    mockedSend.mockResolvedValueOnce("skipped");
+
+    const failure = expectFailure(
+      await submitContactMessage(validInput(), { clientId: newVisitor() }),
+    );
+
+    expect(failure.code).toBe("SERVER_ERROR");
+    consoleError.mockRestore();
+  });
+
+  it("counts the test 'log' mode as delivered", async () => {
+    mockedSend.mockResolvedValueOnce("logged");
 
     const result = await submitContactMessage(validInput(), { clientId: newVisitor() });
 
-    expect(result).toEqual({ ok: true, data: { stored: true } });
-    expect(await storedMessages()).toHaveLength(1);
-    expect(consoleError).toHaveBeenCalled();
-
-    consoleError.mockRestore();
+    expect(result).toEqual({ ok: true, data: { delivered: true } });
   });
 });

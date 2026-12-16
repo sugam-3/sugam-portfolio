@@ -1,7 +1,11 @@
 import { z } from "zod";
-import { prisma } from "@/lib/db";
 import { env } from "@/lib/env";
 import { checkRateLimit } from "@/lib/rate-limit";
+import {
+  createFingerprint,
+  rememberMessage,
+  wasRecentlySeen,
+} from "@/lib/recent-messages";
 import type { ServiceResult } from "@/lib/service-result";
 import { sendContactNotification } from "@/server/email";
 import { contactMessageSchema } from "@/validation/contact";
@@ -17,10 +21,13 @@ type SubmitContext = {
 // The BUSINESS LOGIC for receiving a contact message.
 // "input" is typed unknown on purpose: it comes from outside, so we trust
 // nothing about it until validation succeeds.
+//
+// There is no database: the email IS the delivery. So the visitor only sees
+// success when the message really was delivered.
 export async function submitContactMessage(
   input: unknown,
   context: SubmitContext,
-): Promise<ServiceResult<{ stored: boolean }>> {
+): Promise<ServiceResult<{ delivered: boolean }>> {
   // 1. Rate limit FIRST, before spending effort on anything else.
   const limit = checkRateLimit(
     `contact:${context.clientId}`,
@@ -52,58 +59,33 @@ export async function submitContactMessage(
   const data = parsed.data;
 
   // 3. Honeypot: a filled hidden field means a bot. Pretend it worked,
-  //    store nothing, and give the bot no clue.
-  //    We LOG it, so a wrongly discarded message is never a mystery.
+  //    deliver nothing, and give the bot no clue.
   if (data.hpField.trim() !== "") {
     console.warn(
       "Contact submission ignored: the hidden honeypot field was filled in.",
     );
-    return { ok: true, data: { stored: false } };
+    return { ok: true, data: { delivered: false } };
   }
 
-  try {
-    // 4. Duplicate rule: the same message in the last 10 minutes is
-    //    ignored (double-clicks, retries, copy-paste spam).
-    const duplicate = await prisma.contactMessage.findFirst({
-      where: {
-        email: data.email,
-        subject: data.subject,
-        message: data.message,
-        createdAt: { gte: new Date(Date.now() - DUPLICATE_WINDOW_MS) },
-      },
-      select: { id: true },
-    });
+  // 4. Duplicate rule: the same message in the last 10 minutes is ignored
+  //    (double-clicks, retries, copy-paste spam).
+  const fingerprint = createFingerprint([data.email, data.subject, data.message]);
 
-    if (duplicate) {
-      console.info(
-        "Contact submission ignored: identical message received in the last 10 minutes.",
-      );
-      return { ok: true, data: { stored: false } };
-    }
-
-    // 5. Save it. The database is the source of truth.
-    await prisma.contactMessage.create({
-      data: {
-        name: data.name,
-        email: data.email,
-        subject: data.subject,
-        message: data.message,
-      },
-    });
-  } catch (error) {
-    // Log the real error on the server for you to read,
-    // but give the visitor only a generic message.
-    console.error("Failed to store contact message:", error);
-    return {
-      ok: false,
-      code: "SERVER_ERROR",
-      message: "Something went wrong. Please try again later.",
-    };
+  if (wasRecentlySeen(fingerprint)) {
+    console.info(
+      "Contact submission ignored: identical message delivered in the last 10 minutes.",
+    );
+    return { ok: true, data: { delivered: false } };
   }
 
-  // 6. Notify by email. This is separate on purpose: the message is already
-  //    safely stored, so an email problem must NOT make the visitor's
-  //    submission look like a failure.
+  // 5. Deliver it by email.
+  const failure = {
+    ok: false,
+    code: "SERVER_ERROR",
+    message:
+      "Your message could not be sent right now. Please try again later.",
+  } as const;
+
   try {
     const result = await sendContactNotification({
       name: data.name,
@@ -111,10 +93,20 @@ export async function submitContactMessage(
       subject: data.subject,
       message: data.message,
     });
-    console.info(`Contact notification email: ${result}`);
+
+    if (result === "skipped") {
+      console.error(
+        "Contact message NOT delivered: email is not configured. Set the SMTP_* settings (or CONTACT_DELIVERY_MODE=log for testing).",
+      );
+      return failure;
+    }
   } catch (error) {
-    console.error("Contact notification email failed:", error);
+    console.error("Contact message NOT delivered: the email failed:", error);
+    return failure;
   }
 
-  return { ok: true, data: { stored: true } };
+  // Only remember it after success, so a visitor can retry a failed message.
+  rememberMessage(fingerprint, DUPLICATE_WINDOW_MS);
+
+  return { ok: true, data: { delivered: true } };
 }

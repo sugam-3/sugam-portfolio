@@ -27,9 +27,15 @@ afterEach(() => {
 
 describe("environment validation", () => {
   it("uses sensible defaults for optional settings", async () => {
-    const env = await loadEnv({ SITE_URL: "", CONTACT_RATE_LIMIT_MAX: "5" });
+    const env = await loadEnv({
+      SITE_URL: "",
+      CONTACT_RATE_LIMIT_MAX: "5",
+      CONTACT_DELIVERY_MODE: "",
+    });
+
     expect(env.SITE_URL).toBe("http://localhost:3000");
     expect(env.CONTACT_RATE_LIMIT_MAX).toBe(5);
+    expect(env.CONTACT_DELIVERY_MODE).toBe("smtp");
     expect(env.SMTP_HOST).toBeUndefined();
   });
 
@@ -43,6 +49,14 @@ describe("environment validation", () => {
     await expect(loadEnv({ SITE_URL: "not a url" })).rejects.toThrow(/SITE_URL/);
   });
 
+  it("accepts the two delivery modes and rejects anything else", async () => {
+    expect((await loadEnv({ CONTACT_DELIVERY_MODE: "log" })).CONTACT_DELIVERY_MODE).toBe("log");
+    expect((await loadEnv({ CONTACT_DELIVERY_MODE: "smtp" })).CONTACT_DELIVERY_MODE).toBe("smtp");
+    await expect(loadEnv({ CONTACT_DELIVERY_MODE: "carrier-pigeon" })).rejects.toThrow(
+      /CONTACT_DELIVERY_MODE/,
+    );
+  });
+
   it("turns text numbers into numbers", async () => {
     const env = await loadEnv({ CONTACT_RATE_LIMIT_MAX: "10" });
     expect(env.CONTACT_RATE_LIMIT_MAX).toBe(10);
@@ -54,6 +68,7 @@ describe("environment validation", () => {
 
   it("accepts a complete set of email settings", async () => {
     const env = await loadEnv(completeEmailSettings);
+
     expect(env.SMTP_HOST).toBe("smtp.example.com");
     expect(env.SMTP_PORT).toBe(465);
     expect(env.CONTACT_NOTIFY_TO).toBe("me@example.com");
@@ -68,6 +83,7 @@ describe("environment validation", () => {
       EMAIL_FROM: "",
       CONTACT_NOTIFY_TO: "",
     });
+
     expect(env.SMTP_HOST).toBeUndefined();
     expect(env.SMTP_PORT).toBeUndefined();
   });

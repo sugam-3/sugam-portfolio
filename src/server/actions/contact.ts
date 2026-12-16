@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { contact } from "@/data/profile";
 import { getClientIp } from "@/lib/client-ip";
 import { submitContactMessage } from "@/server/contact-service";
 
@@ -40,6 +41,14 @@ export async function submitContactAction(
     return {
       success: false,
       message: `You have sent several messages recently. Please try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`,
+    };
+  }
+
+  // The message was not delivered: offer another way to reach you.
+  if (result.code === "SERVER_ERROR" && contact.email) {
+    return {
+      success: false,
+      message: `${result.message} You can also email me at ${contact.email}.`,
     };
   }
 

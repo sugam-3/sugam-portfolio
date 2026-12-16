@@ -1,0 +1,718 @@
+{
+  "createdAt": "2026-12-15T09:34:57.088Z",
+  "profiles": [
+    {
+      "id": "cmxh2mpxg0000osbqq8yt5g9d",
+      "fullName": "Sugam",
+      "headline": "Full-Stack Developer | AI/ML Enthusiast",
+      "greeting": "Hello, I'm Sugam.",
+      "intro": "A Computer Engineering student building full-stack web applications and exploring AI and machine learning.",
+      "bio": "I'm an eighth-semester Computer Engineering student in Nepal. I started with HTML, CSS, and JavaScript, and I'm now learning to build complete full-stack applications with React and Next.js.\n\nThis portfolio is one of those projects. I'm building it step by step, from the interface to the database to deployment, so that I understand every layer of it.\n\nAlongside web development, I'm drawn to AI and machine learning, and I'm working toward a software engineering career that can grow internationally.",
+      "location": "Nepal",
+      "contactEmail": "luitelsugam19@gmail.com",
+      "githubUrl": "https://github.com/sugam-3",
+      "linkedinUrl": "https://www.linkedin.com/in/sugam-luitel/",
+      "learningFocus": [
+        "React and Next.js",
+        "TypeScript",
+        "Databases with PostgreSQL and Prisma",
+        "Deploying full-stack applications to production servers"
+      ],
+      "careerInterests": [
+        "Full-stack software engineering",
+        "Applied AI and machine learning",
+        "International career opportunities"
+      ],
+      "createdAt": "2026-12-10T04:42:51.460Z",
+      "updatedAt": "2026-12-10T04:42:51.460Z"
+    }
+  ],
+  "aboutSections": [
+    {
+      "id": "cmxh2mpy20001osbq7obu93ql",
+      "slug": "background",
+      "eyebrow": "Background",
+      "title": "Engineering background",
+      "body": "I'm an eighth-semester Computer Engineering student in Nepal, studying at [Your college name].\n\n[Add one or two sentences about what you enjoy most about your degree, and any subjects that shaped your interests.]",
+      "sortOrder": 0,
+      "createdAt": "2026-12-10T04:42:51.483Z",
+      "updatedAt": "2026-12-10T04:42:51.483Z"
+    },
+    {
+      "id": "cmxh2mpy30002osbqiv7ye7ps",
+      "slug": "programming-journey",
+      "eyebrow": "Journey",
+      "title": "Programming journey",
+      "body": "My programming journey began with HTML, CSS, and JavaScript. Since then I have built up intermediate-level programming experience.\n\nToday I'm learning modern full-stack development with React and Next.js. This portfolio is part of that learning: I'm building it phase by phase, from design to database to deployment.\n\n[Add a sentence about what first got you interested in programming.]",
+      "sortOrder": 1,
+      "createdAt": "2026-12-10T04:42:51.483Z",
+      "updatedAt": "2026-12-10T04:42:51.483Z"
+    },
+    {
+      "id": "cmxh2mpy30003osbqqjq4qhdh",
+      "slug": "technical-interests",
+      "eyebrow": "Interests",
+      "title": "Full-stack development and AI/ML",
+      "body": "My main technical interests are full-stack web development and AI/ML.\n\n[Explain in your own words what draws you to each, and any specific topics you want to explore.]",
+      "sortOrder": 2,
+      "createdAt": "2026-12-10T04:42:51.483Z",
+      "updatedAt": "2026-12-10T04:42:51.483Z"
+    },
+    {
+      "id": "cmxh2mpy30004osbqhzc08agw",
+      "slug": "professional-goals",
+      "eyebrow": "Goals",
+      "title": "Professional goals",
+      "body": "I want to build professional-quality projects and work toward international career opportunities in software engineering.\n\n[Add specific goals: the kinds of roles, further study, or the problems you want to work on.]",
+      "sortOrder": 3,
+      "createdAt": "2026-12-10T04:42:51.483Z",
+      "updatedAt": "2026-12-10T04:42:51.483Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "cmxh2mq4c001aosbq2mq9x8zp",
+      "slug": "project-one",
+      "title": "Placeholder project one",
+      "summary": "Placeholder project. Replace this text with a short description of what the project does and the problem it solves.",
+      "status": "IN_PROGRESS",
+      "featured": true,
+      "published": true,
+      "githubUrl": "https://github.com/your-username/project-one",
+      "liveUrl": "https://example.com",
+      "overview": "[Write a short overview: what the project is and who it is for.]",
+      "problem": "[Describe the problem this project addresses.]",
+      "solution": "[Explain your approach and why you chose it.]",
+      "architecture": "[Describe the system architecture: the main parts and how they communicate.]",
+      "objectives": [
+        "[Objective one]",
+        "[Objective two]",
+        "[Objective three]"
+      ],
+      "features": [
+        "[Feature one]",
+        "[Feature two]",
+        "[Feature three]"
+      ],
+      "implementation": [
+        "[Implementation detail one: a technical decision and why you made it.]",
+        "[Implementation detail two: another important part of the build.]"
+      ],
+      "results": [
+        "[Result one: what the project achieved]",
+        "[Result two]"
+      ],
+      "futureImprovements": [
+        "[Improvement one]",
+        "[Improvement two]"
+      ],
+      "challenges": [
+        {
+          "title": "[Challenge one]",
+          "description": "[What was hard, and how you solved it.]"
+        },
+        {
+          "title": "[Challenge two]",
+          "description": "[What was hard, and how you solved it.]"
+        }
+      ],
+      "sortOrder": 0,
+      "createdAt": "2026-12-10T04:42:51.708Z",
+      "updatedAt": "2026-12-10T04:42:51.708Z",
+      "categoryId": "cmxh2mq2h0010osbqyc9cq0cm",
+      "category": {
+        "id": "cmxh2mq2h0010osbqyc9cq0cm",
+        "name": "Full-stack",
+        "slug": "full-stack",
+        "sortOrder": 0
+      },
+      "technologies": [
+        {
+          "sortOrder": 0,
+          "projectId": "cmxh2mq4c001aosbq2mq9x8zp",
+          "technologyId": "cmxh2mq2v0013osbqx889yary",
+          "technology": {
+            "id": "cmxh2mq2v0013osbqx889yary",
+            "name": "Tech A"
+          }
+        },
+        {
+          "sortOrder": 1,
+          "projectId": "cmxh2mq4c001aosbq2mq9x8zp",
+          "technologyId": "cmxh2mq360014osbqhy8f40zy",
+          "technology": {
+            "id": "cmxh2mq360014osbqhy8f40zy",
+            "name": "Tech B"
+          }
+        },
+        {
+          "sortOrder": 2,
+          "projectId": "cmxh2mq4c001aosbq2mq9x8zp",
+          "technologyId": "cmxh2mq390015osbqe3q2h1gp",
+          "technology": {
+            "id": "cmxh2mq390015osbqe3q2h1gp",
+            "name": "Tech C"
+          }
+        }
+      ],
+      "images": [
+        {
+          "id": "cmxh2mq4g001bosbqjdvl8ogd",
+          "kind": "SCREENSHOT",
+          "src": "",
+          "alt": "Placeholder for screenshot one",
+          "caption": "[Caption for screenshot one]",
+          "sortOrder": 0,
+          "createdAt": "2026-12-10T04:42:51.708Z",
+          "projectId": "cmxh2mq4c001aosbq2mq9x8zp"
+        },
+        {
+          "id": "cmxh2mq4g001cosbq3nf703r7",
+          "kind": "SCREENSHOT",
+          "src": "",
+          "alt": "Placeholder for screenshot two",
+          "caption": "[Caption for screenshot two]",
+          "sortOrder": 1,
+          "createdAt": "2026-12-10T04:42:51.708Z",
+          "projectId": "cmxh2mq4c001aosbq2mq9x8zp"
+        }
+      ]
+    },
+    {
+      "id": "cmxh2mq5j001dosbqn21sncwj",
+      "slug": "project-two",
+      "title": "Placeholder project two",
+      "summary": "Placeholder project. Replace this text with a short description of what the project does and the problem it solves.",
+      "status": "COMPLETED",
+      "featured": true,
+      "published": true,
+      "githubUrl": "https://github.com/your-username/project-two",
+      "liveUrl": null,
+      "overview": "[Write a short overview: what the project is and who it is for.]",
+      "problem": "[Describe the problem this project addresses.]",
+      "solution": "[Explain your approach and why you chose it.]",
+      "architecture": "[Describe the system architecture: the main parts and how they communicate.]",
+      "objectives": [
+        "[Objective one]",
+        "[Objective two]",
+        "[Objective three]"
+      ],
+      "features": [
+        "[Feature one]",
+        "[Feature two]",
+        "[Feature three]"
+      ],
+      "implementation": [
+        "[Implementation detail one: a technical decision and why you made it.]",
+        "[Implementation detail two: another important part of the build.]"
+      ],
+      "results": [
+        "[Result one: what the project achieved]",
+        "[Result two]"
+      ],
+      "futureImprovements": [
+        "[Improvement one]",
+        "[Improvement two]"
+      ],
+      "challenges": [
+        {
+          "title": "[Challenge one]",
+          "description": "[What was hard, and how you solved it.]"
+        },
+        {
+          "title": "[Challenge two]",
+          "description": "[What was hard, and how you solved it.]"
+        }
+      ],
+      "sortOrder": 1,
+      "createdAt": "2026-12-10T04:42:51.751Z",
+      "updatedAt": "2026-12-10T04:42:51.751Z",
+      "categoryId": "cmxh2mq2q0011osbqmjcalzoz",
+      "category": {
+        "id": "cmxh2mq2q0011osbqmjcalzoz",
+        "name": "AI/ML",
+        "slug": "ai-ml",
+        "sortOrder": 1
+      },
+      "technologies": [
+        {
+          "sortOrder": 0,
+          "projectId": "cmxh2mq5j001dosbqn21sncwj",
+          "technologyId": "cmxh2mq2v0013osbqx889yary",
+          "technology": {
+            "id": "cmxh2mq2v0013osbqx889yary",
+            "name": "Tech A"
+          }
+        },
+        {
+          "sortOrder": 1,
+          "projectId": "cmxh2mq5j001dosbqn21sncwj",
+          "technologyId": "cmxh2mq3c0016osbq9g3uaxp0",
+          "technology": {
+            "id": "cmxh2mq3c0016osbq9g3uaxp0",
+            "name": "Tech D"
+          }
+        }
+      ],
+      "images": [
+        {
+          "id": "cmxh2mq5l001eosbqkqwuckkm",
+          "kind": "SCREENSHOT",
+          "src": "",
+          "alt": "Placeholder for screenshot one",
+          "caption": "[Caption for screenshot one]",
+          "sortOrder": 0,
+          "createdAt": "2026-12-10T04:42:51.751Z",
+          "projectId": "cmxh2mq5j001dosbqn21sncwj"
+        },
+        {
+          "id": "cmxh2mq5l001fosbqfcnb1q54",
+          "kind": "SCREENSHOT",
+          "src": "",
+          "alt": "Placeholder for screenshot two",
+          "caption": "[Caption for screenshot two]",
+          "sortOrder": 1,
+          "createdAt": "2026-12-10T04:42:51.751Z",
+          "projectId": "cmxh2mq5j001dosbqn21sncwj"
+        }
+      ]
+    },
+    {
+      "id": "cmxh2mq6c001gosbqpdd8qlis",
+      "slug": "project-three",
+      "title": "Placeholder project three",
+      "summary": "Placeholder project. Replace this text with a short description of what the project does and the problem it solves.",
+      "status": "PLANNED",
+      "featured": true,
+      "published": true,
+      "githubUrl": null,
+      "liveUrl": null,
+      "overview": "[Write a short overview: what the project is and who it is for.]",
+      "problem": "[Describe the problem this project addresses.]",
+      "solution": "[Explain your approach and why you chose it.]",
+      "architecture": "[Describe the system architecture: the main parts and how they communicate.]",
+      "objectives": [
+        "[Objective one]",
+        "[Objective two]",
+        "[Objective three]"
+      ],
+      "features": [
+        "[Feature one]",
+        "[Feature two]",
+        "[Feature three]"
+      ],
+      "implementation": [
+        "[Implementation detail one: a technical decision and why you made it.]",
+        "[Implementation detail two: another important part of the build.]"
+      ],
+      "results": [
+        "[Result one: what the project achieved]",
+        "[Result two]"
+      ],
+      "futureImprovements": [
+        "[Improvement one]",
+        "[Improvement two]"
+      ],
+      "challenges": [
+        {
+          "title": "[Challenge one]",
+          "description": "[What was hard, and how you solved it.]"
+        },
+        {
+          "title": "[Challenge two]",
+          "description": "[What was hard, and how you solved it.]"
+        }
+      ],
+      "sortOrder": 2,
+      "createdAt": "2026-12-10T04:42:51.780Z",
+      "updatedAt": "2026-12-10T04:42:51.780Z",
+      "categoryId": "cmxh2mq2s0012osbq923g9bhg",
+      "category": {
+        "id": "cmxh2mq2s0012osbq923g9bhg",
+        "name": "Academic",
+        "slug": "academic",
+        "sortOrder": 2
+      },
+      "technologies": [
+        {
+          "sortOrder": 0,
+          "projectId": "cmxh2mq6c001gosbqpdd8qlis",
+          "technologyId": "cmxh2mq360014osbqhy8f40zy",
+          "technology": {
+            "id": "cmxh2mq360014osbqhy8f40zy",
+            "name": "Tech B"
+          }
+        },
+        {
+          "sortOrder": 1,
+          "projectId": "cmxh2mq6c001gosbqpdd8qlis",
+          "technologyId": "cmxh2mq390015osbqe3q2h1gp",
+          "technology": {
+            "id": "cmxh2mq390015osbqe3q2h1gp",
+            "name": "Tech C"
+          }
+        },
+        {
+          "sortOrder": 2,
+          "projectId": "cmxh2mq6c001gosbqpdd8qlis",
+          "technologyId": "cmxh2mq3e0017osbqzb851ko5",
+          "technology": {
+            "id": "cmxh2mq3e0017osbqzb851ko5",
+            "name": "Tech E"
+          }
+        },
+        {
+          "sortOrder": 3,
+          "projectId": "cmxh2mq6c001gosbqpdd8qlis",
+          "technologyId": "cmxh2mq3g0018osbqff5paeqh",
+          "technology": {
+            "id": "cmxh2mq3g0018osbqff5paeqh",
+            "name": "Tech F"
+          }
+        },
+        {
+          "sortOrder": 4,
+          "projectId": "cmxh2mq6c001gosbqpdd8qlis",
+          "technologyId": "cmxh2mq3i0019osbqbv2jgdi3",
+          "technology": {
+            "id": "cmxh2mq3i0019osbqbv2jgdi3",
+            "name": "Tech G"
+          }
+        }
+      ],
+      "images": [
+        {
+          "id": "cmxh2mq6f001hosbq47ce3sje",
+          "kind": "SCREENSHOT",
+          "src": "",
+          "alt": "Placeholder for screenshot one",
+          "caption": "[Caption for screenshot one]",
+          "sortOrder": 0,
+          "createdAt": "2026-12-10T04:42:51.780Z",
+          "projectId": "cmxh2mq6c001gosbqpdd8qlis"
+        },
+        {
+          "id": "cmxh2mq6f001iosbqec8w2ps9",
+          "kind": "SCREENSHOT",
+          "src": "",
+          "alt": "Placeholder for screenshot two",
+          "caption": "[Caption for screenshot two]",
+          "sortOrder": 1,
+          "createdAt": "2026-12-10T04:42:51.780Z",
+          "projectId": "cmxh2mq6c001gosbqpdd8qlis"
+        }
+      ]
+    }
+  ],
+  "skillCategories": [
+    {
+      "id": "cmxh2mpzf0005osbqlqfodjiv",
+      "slug": "programming-languages",
+      "title": "Programming languages",
+      "description": "The languages I write code in.",
+      "sortOrder": 0,
+      "skills": [
+        {
+          "id": "cmxh2mpzk0006osbqaravbeu2",
+          "name": "JavaScript",
+          "level": "COMFORTABLE",
+          "featured": true,
+          "sortOrder": 0,
+          "categoryId": "cmxh2mpzf0005osbqlqfodjiv"
+        },
+        {
+          "id": "cmxh2mpzk0007osbqzg1ojlvd",
+          "name": "TypeScript",
+          "level": "LEARNING",
+          "featured": true,
+          "sortOrder": 1,
+          "categoryId": "cmxh2mpzf0005osbqlqfodjiv"
+        }
+      ]
+    },
+    {
+      "id": "cmxh2mq070008osbqfulz1s0b",
+      "slug": "frontend-development",
+      "title": "Frontend development",
+      "description": "Building interfaces people see and use.",
+      "sortOrder": 1,
+      "skills": [
+        {
+          "id": "cmxh2mq090009osbqclnacimh",
+          "name": "HTML",
+          "level": "COMFORTABLE",
+          "featured": true,
+          "sortOrder": 0,
+          "categoryId": "cmxh2mq070008osbqfulz1s0b"
+        },
+        {
+          "id": "cmxh2mq09000aosbq5jy10ai0",
+          "name": "CSS",
+          "level": "COMFORTABLE",
+          "featured": true,
+          "sortOrder": 1,
+          "categoryId": "cmxh2mq070008osbqfulz1s0b"
+        },
+        {
+          "id": "cmxh2mq09000bosbqbvhc0pls",
+          "name": "React",
+          "level": "LEARNING",
+          "featured": true,
+          "sortOrder": 2,
+          "categoryId": "cmxh2mq070008osbqfulz1s0b"
+        },
+        {
+          "id": "cmxh2mq09000cosbq1p7jh3bv",
+          "name": "Next.js",
+          "level": "LEARNING",
+          "featured": true,
+          "sortOrder": 3,
+          "categoryId": "cmxh2mq070008osbqfulz1s0b"
+        },
+        {
+          "id": "cmxh2mq09000dosbqh8hhvrxl",
+          "name": "Tailwind CSS",
+          "level": "LEARNING",
+          "featured": true,
+          "sortOrder": 4,
+          "categoryId": "cmxh2mq070008osbqfulz1s0b"
+        }
+      ]
+    },
+    {
+      "id": "cmxh2mq0n000eosbqapjgvlfo",
+      "slug": "backend-development",
+      "title": "Backend development",
+      "description": "Server-side logic, APIs, and security.",
+      "sortOrder": 2,
+      "skills": [
+        {
+          "id": "cmxh2mq0p000fosbq2cef80qi",
+          "name": "Node.js",
+          "level": "LEARNING",
+          "featured": false,
+          "sortOrder": 0,
+          "categoryId": "cmxh2mq0n000eosbqapjgvlfo"
+        },
+        {
+          "id": "cmxh2mq0p000gosbqgy3qgl3o",
+          "name": "Next.js Route Handlers",
+          "level": "LEARNING",
+          "featured": false,
+          "sortOrder": 1,
+          "categoryId": "cmxh2mq0n000eosbqapjgvlfo"
+        },
+        {
+          "id": "cmxh2mq0p000hosbqgneaod7h",
+          "name": "Server Actions",
+          "level": "LEARNING",
+          "featured": false,
+          "sortOrder": 2,
+          "categoryId": "cmxh2mq0n000eosbqapjgvlfo"
+        }
+      ]
+    },
+    {
+      "id": "cmxh2mq0x000iosbqc6f2n3i0",
+      "slug": "databases",
+      "title": "Databases",
+      "description": "Storing and querying application data.",
+      "sortOrder": 3,
+      "skills": [
+        {
+          "id": "cmxh2mq0y000josbqk4m9u8kz",
+          "name": "PostgreSQL",
+          "level": "LEARNING",
+          "featured": true,
+          "sortOrder": 0,
+          "categoryId": "cmxh2mq0x000iosbqc6f2n3i0"
+        },
+        {
+          "id": "cmxh2mq0y000kosbq4o8cm1jp",
+          "name": "Prisma ORM",
+          "level": "LEARNING",
+          "featured": true,
+          "sortOrder": 1,
+          "categoryId": "cmxh2mq0x000iosbqc6f2n3i0"
+        }
+      ]
+    },
+    {
+      "id": "cmxh2mq18000losbqa5n3d8gm",
+      "slug": "ai-ml",
+      "title": "AI/ML",
+      "description": "Artificial intelligence and machine learning.",
+      "sortOrder": 4,
+      "skills": [
+        {
+          "id": "cmxh2mq19000mosbq5yon8lx2",
+          "name": "Machine learning",
+          "level": "EXPLORING",
+          "featured": true,
+          "sortOrder": 0,
+          "categoryId": "cmxh2mq18000losbqa5n3d8gm"
+        },
+        {
+          "id": "cmxh2mq19000nosbqwydop99s",
+          "name": "Artificial intelligence",
+          "level": "EXPLORING",
+          "featured": true,
+          "sortOrder": 1,
+          "categoryId": "cmxh2mq18000losbqa5n3d8gm"
+        }
+      ]
+    },
+    {
+      "id": "cmxh2mq1h000oosbqpgdhfln1",
+      "slug": "developer-tools",
+      "title": "Developer tools",
+      "description": "The tools around the code.",
+      "sortOrder": 5,
+      "skills": [
+        {
+          "id": "cmxh2mq1j000posbqweent907",
+          "name": "VS Code",
+          "level": "COMFORTABLE",
+          "featured": false,
+          "sortOrder": 0,
+          "categoryId": "cmxh2mq1h000oosbqpgdhfln1"
+        },
+        {
+          "id": "cmxh2mq1j000qosbqohqldt07",
+          "name": "Git and GitHub",
+          "level": "LEARNING",
+          "featured": false,
+          "sortOrder": 1,
+          "categoryId": "cmxh2mq1h000oosbqpgdhfln1"
+        },
+        {
+          "id": "cmxh2mq1j000rosbqf8elcxl3",
+          "name": "npm",
+          "level": "LEARNING",
+          "featured": false,
+          "sortOrder": 2,
+          "categoryId": "cmxh2mq1h000oosbqpgdhfln1"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "cmxh2mq1t000sosbqow5b2k0a",
+      "degree": "Bachelor of Computer Engineering",
+      "institution": "[Your college name]",
+      "university": "[Your university affiliation]",
+      "periodLabel": "[Start year] to [Expected graduation year]",
+      "status": "Eighth semester (final year)",
+      "coursework": [
+        "[Course name one]",
+        "[Course name two]",
+        "[Course name three]",
+        "[Course name four]"
+      ],
+      "sortOrder": 0,
+      "createdAt": "2026-12-10T04:42:51.617Z",
+      "updatedAt": "2026-12-10T04:42:51.617Z"
+    }
+  ],
+  "experiences": [],
+  "certifications": [],
+  "achievements": [],
+  "milestones": [
+    {
+      "id": "cmxh2mq26000tosbq8qfbj4b6",
+      "periodLabel": "[Year]",
+      "title": "Learned HTML, CSS, and JavaScript",
+      "subtitle": null,
+      "description": "Built the web fundamentals that everything else rests on.",
+      "status": "COMPLETED",
+      "track": "CAREER",
+      "sortOrder": 0,
+      "createdAt": "2026-12-10T04:42:51.630Z",
+      "updatedAt": "2026-12-10T04:42:51.630Z"
+    },
+    {
+      "id": "cmxh2mq26000uosbq51ymm1kb",
+      "periodLabel": "[Year]",
+      "title": "Started Bachelor of Computer Engineering",
+      "subtitle": "[Your college name]",
+      "description": null,
+      "status": "COMPLETED",
+      "track": "ACADEMIC",
+      "sortOrder": 1,
+      "createdAt": "2026-12-10T04:42:51.630Z",
+      "updatedAt": "2026-12-10T04:42:51.630Z"
+    },
+    {
+      "id": "cmxh2mq26000vosbq9ekxnwsn",
+      "periodLabel": "Now",
+      "title": "Eighth semester (final year)",
+      "subtitle": null,
+      "description": null,
+      "status": "CURRENT",
+      "track": "ACADEMIC",
+      "sortOrder": 2,
+      "createdAt": "2026-12-10T04:42:51.630Z",
+      "updatedAt": "2026-12-10T04:42:51.630Z"
+    },
+    {
+      "id": "cmxh2mq26000wosbqyuh64nmh",
+      "periodLabel": "Now",
+      "title": "Learning React and full-stack development",
+      "subtitle": null,
+      "description": "Working through Next.js, TypeScript, databases, and deployment.",
+      "status": "CURRENT",
+      "track": "CAREER",
+      "sortOrder": 3,
+      "createdAt": "2026-12-10T04:42:51.630Z",
+      "updatedAt": "2026-12-10T04:42:51.630Z"
+    },
+    {
+      "id": "cmxh2mq26000xosbqtgo9jl6j",
+      "periodLabel": "Now",
+      "title": "Building this portfolio",
+      "subtitle": null,
+      "description": "Designing and developing it phase by phase, from the interface to deployment.",
+      "status": "CURRENT",
+      "track": "CAREER",
+      "sortOrder": 4,
+      "createdAt": "2026-12-10T04:42:51.630Z",
+      "updatedAt": "2026-12-10T04:42:51.630Z"
+    },
+    {
+      "id": "cmxh2mq26000yosbq0ksv1l6m",
+      "periodLabel": "[Expected year]",
+      "title": "Graduate in Computer Engineering",
+      "subtitle": null,
+      "description": null,
+      "status": "PLANNED",
+      "track": "ACADEMIC",
+      "sortOrder": 5,
+      "createdAt": "2026-12-10T04:42:51.630Z",
+      "updatedAt": "2026-12-10T04:42:51.630Z"
+    },
+    {
+      "id": "cmxh2mq26000zosbqwpxcu9xm",
+      "periodLabel": "Future",
+      "title": "Pursue international career opportunities",
+      "subtitle": null,
+      "description": "Software engineering roles, with AI/ML as a growing interest.",
+      "status": "PLANNED",
+      "track": "CAREER",
+      "sortOrder": 6,
+      "createdAt": "2026-12-10T04:42:51.630Z",
+      "updatedAt": "2026-12-10T04:42:51.630Z"
+    }
+  ],
+  "contactMessages": [
+    {
+      "id": "cmxk7by6m0000q0bqt6d2or6o",
+      "name": "Sugam Luitel",
+      "email": "karnee0202@gmail.com",
+      "subject": "WSFDzb",
+      "message": "hadgsahcxvzhjafsy",
+      "status": "NEW",
+      "createdAt": "2026-12-12T09:17:45.550Z"
+    }
+  ]
+}

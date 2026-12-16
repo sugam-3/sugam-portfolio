@@ -41,7 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/src/generated/prisma
 
 # Test coverage reports
 /coverage
@@ -50,6 +49,3 @@ next-env.d.ts
 /playwright-report
 /test-results
 /blob-report
-
-# One-time database backup
-/content-backup.json

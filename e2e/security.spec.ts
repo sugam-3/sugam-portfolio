@@ -38,14 +38,23 @@ test.describe("security", () => {
     expect(violations).toEqual([]);
   });
 
-  test("the health endpoint reports a working database", async ({ request }) => {
+  test("the health endpoint says the site is running", async ({ request }) => {
     const response = await request.get("/api/health");
 
     expect(response.status()).toBe(200);
-    expect(await response.json()).toEqual({ status: "ok", database: "connected" });
+    expect(await response.json()).toEqual({ status: "ok" });
   });
+});
 
-  test("the contact API refuses requests that are not JSON", async ({ request }) => {
+test.describe("the contact API", () => {
+  const validMessage = {
+    name: "API Test",
+    email: "api-test@example.com",
+    subject: "API test subject",
+    message: "This message was sent by an automated API test.",
+  };
+
+  test("refuses requests that are not JSON", async ({ request }) => {
     const response = await request.post("/api/contact", {
       headers: { "content-type": "text/plain" },
       data: "hello",
@@ -54,7 +63,7 @@ test.describe("security", () => {
     expect(response.status()).toBe(415);
   });
 
-  test("the contact API rejects broken or invalid input", async ({ request }) => {
+  test("rejects broken or invalid input", async ({ request }) => {
     const broken = await request.post("/api/contact", {
       headers: { "content-type": "application/json" },
       data: "{not valid json",
@@ -67,5 +76,42 @@ test.describe("security", () => {
     expect(invalid.status()).toBe(400);
     const body = (await invalid.json()) as { fieldErrors?: Record<string, unknown> };
     expect(body.fieldErrors).toHaveProperty("email");
+  });
+
+  test("accepts a valid message", async ({ request }) => {
+    const response = await request.post("/api/contact", {
+      headers: { "x-forwarded-for": `e2e-valid-${Date.now()}` },
+      data: { ...validMessage, subject: `API test ${Date.now()}` },
+    });
+
+    expect(response.status()).toBe(201);
+  });
+
+  test("pretends to accept a message that fills the hidden honeypot field", async ({ request }) => {
+    const response = await request.post("/api/contact", {
+      headers: { "x-forwarded-for": `e2e-honeypot-${Date.now()}` },
+      data: { ...validMessage, hpField: "http://spam.example" },
+    });
+
+    expect(response.status()).toBe(201);
+  });
+
+  test("limits how often one visitor can send", async ({ request }) => {
+    const visitor = `e2e-limit-${Date.now()}`;
+    const statuses: number[] = [];
+    let retryAfter: string | undefined;
+
+    // Empty messages are rejected as invalid, but still count toward the limit.
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      const response = await request.post("/api/contact", {
+        headers: { "x-forwarded-for": visitor },
+        data: {},
+      });
+      statuses.push(response.status());
+      retryAfter = response.headers()["retry-after"];
+    }
+
+    expect(statuses).toEqual([400, 400, 400, 400, 400, 429]);
+    expect(retryAfter).toBeDefined();
   });
 });

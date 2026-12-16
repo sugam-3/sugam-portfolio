@@ -51,15 +51,27 @@ function escapeHtml(text: string): string {
     .replace(/'/g, "&#39;");
 }
 
-// Sends you an email about a new contact message.
-// Returns "skipped" when email is not configured.
+// Delivers a contact message to you.
+//   "sent":    a real email was sent
+//   "logged":  CONTACT_DELIVERY_MODE=log, so it was only printed (testing)
+//   "skipped": email is not configured, so NOTHING was delivered
+// It throws if the mail server refuses or cannot be reached.
 export async function sendContactNotification(
   notification: ContactNotification,
-): Promise<"sent" | "skipped"> {
+): Promise<"sent" | "logged" | "skipped"> {
+  const { name, email, subject, message } = notification;
+
+  if (env.CONTACT_DELIVERY_MODE === "log") {
+    console.info("[contact] Delivery mode is 'log': this message was NOT emailed.");
+    console.info(`[contact] From:    ${name} <${email}>`);
+    console.info(`[contact] Subject: ${subject}`);
+    console.info(`[contact] Message: ${message}`);
+    return "logged";
+  }
+
   const config = getEmailConfig();
 
   if (!config) {
-    console.warn("Email is not configured. Skipping contact notification.");
     return "skipped";
   }
 
@@ -74,8 +86,6 @@ export async function sendContactNotification(
     greetingTimeout: 10_000,
     socketTimeout: 20_000,
   });
-
-  const { name, email, subject, message } = notification;
 
   const text = [
     "New message from your portfolio contact form",

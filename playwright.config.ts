@@ -1,11 +1,4 @@
 import { defineConfig, devices } from "@playwright/test";
-import { config } from "dotenv";
-import { assertTestDatabase } from "./src/test/test-database";
-
-// The site under test uses the TEST database (from .env.test), never your
-// development database.
-config({ path: ".env.test", override: true });
-assertTestDatabase(process.env.DATABASE_URL);
 
 const port = 3100;
 const baseURL = `http://localhost:${port}`;
@@ -19,7 +12,7 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 7_000 },
 
-  // One test at a time: they share one site and one database.
+  // One test at a time: they share one site.
   workers: 1,
   retries: 0,
   forbidOnly: Boolean(process.env.CI),
@@ -46,10 +39,11 @@ export default defineConfig({
       SITE_URL: baseURL,
       NEXT_TELEMETRY_DISABLED: "1",
 
-      // EMAIL SAFETY: these override anything in your .env file. They point
-      // at a port nothing listens on, so no real email can ever be sent.
-      // (The contact form still reports success, because the message is
-      // saved first and an email failure is only logged.)
+      // EMAIL SAFETY. "log" prints contact messages instead of emailing them.
+      // The SMTP values below override anything in your .env file and point at
+      // a port nothing listens on, so even if "log" mode ever stopped working,
+      // no real email could be sent: the test would fail instead.
+      CONTACT_DELIVERY_MODE: "log",
       SMTP_HOST: "127.0.0.1",
       SMTP_PORT: "1",
       SMTP_USER: "e2e",

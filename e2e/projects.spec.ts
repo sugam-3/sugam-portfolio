@@ -88,7 +88,6 @@ test.describe("projects gallery", () => {
       "Proposed solution",
       "Features",
       "Technologies",
-      "System architecture",
       "Challenges",
       "Implementation details",
       "Results",
