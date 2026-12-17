@@ -1,10 +1,6 @@
 import { projects } from "@/data/projects";
 import type { Project } from "@/types/project";
 
-// The DATA LAYER for projects. The pages ask these functions for data.
-// It now reads your file (src/data/projects.ts) instead of a database.
-//
-// The functions stay "async" so that no page had to change.
 
 function slugify(text: string): string {
   return text

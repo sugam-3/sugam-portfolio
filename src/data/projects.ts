@@ -254,14 +254,14 @@ export const projects: Project[] = [
 
   screenshots: [
     {
-      src: "",
-      alt: "Citizenship card verification interface",
-      caption: "Interface for uploading citizenship card images."
+      src: "/projects/citizenship-invalid-detection/KYC verification interface.png",
+      alt: "KYC verification interface",
+      caption: "Interface for KYC verification."
     },
     {
-      src: "",
-      alt: "Citizenship card classification result",
-      caption: "Display of the model's citizenship card classification result."
+      src: "/projects/citizenship-invalid-detection/KYC verification form.png",
+      alt: "KYC verification form",
+      caption: "Display of the model's KYC verification form."
     }
   ],
 

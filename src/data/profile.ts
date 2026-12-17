@@ -19,7 +19,7 @@ export const profile: ProfileData = {
 
   location: "Nepal",
 
-  photo: { src: "/images/sugam.jpg", alt: "Portrait of Sugam" },
+  photo: { src: "/images/sugam.PNG", alt: "Portrait of Sugam" },
 
   learningFocus: [
     "React and Next.js",

@@ -1,8 +1,5 @@
 import type { ContentSection } from "@/types/content";
 
-// Text in [square brackets] is a placeholder for you to fill in.
-// Only write facts that are true.
-
 export const aboutHeader = {
   eyebrow: "About",
   title: "Engineering, learning, and building.",

@@ -40,18 +40,17 @@ export async function Hero() {
           </div>
 
           {profile.photo && (
-            // "relative" is required: the image fills this box.
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-md border border-border bg-surface lg:ml-auto lg:mr-0">
-              <Image
-                src={profile.photo.src}
-                alt={profile.photo.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 380px, 80vw"
-                className="object-cover"
-              />
-            </div>
-          )}
+  <div className="relative mx-auto aspect-square w-64 overflow-hidden rounded-full border-4 border-border bg-surface shadow-xl sm:w-72 lg:ml-auto lg:mr-0">
+    <Image
+      src={profile.photo.src}
+      alt={profile.photo.alt}
+      fill
+      priority
+      sizes="(min-width: 1024px) 288px, 256px"
+      className="object-cover"
+    />
+  </div>
+)}
         </div>
       </Container>
     </section>

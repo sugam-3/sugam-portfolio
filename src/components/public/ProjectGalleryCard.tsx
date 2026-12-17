@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ProjectMedia } from "@/components/public/ProjectMedia";
+// import { ProjectMedia } from "@/components/public/ProjectMedia";
 import { Badge } from "@/components/ui/Badge";
 import type { ProjectSummary } from "@/types/project";
 
@@ -15,12 +15,7 @@ export function ProjectGalleryCard({ project }: ProjectGalleryCardProps) {
   return (
     // Same "stretched link" technique as in Phase 3: the whole card is clickable.
     <article className="group relative">
-      <ProjectMedia
-        image={project.cover}
-        placeholderLabel="Screenshot placeholder"
-        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        className="transition-colors group-hover:border-foreground"
-      />
+      
 
       <div className="mt-4 flex items-center gap-3">
         <p className="font-mono text-xs uppercase tracking-widest text-muted">
